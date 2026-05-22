@@ -233,7 +233,7 @@ type RerunPayload struct {
 }
 
 func requestBody(debug bool) (io.Reader, error) {
-	if !debug {
+	if debug {
 		return nil, nil
 	}
 	params := &RerunPayload{
