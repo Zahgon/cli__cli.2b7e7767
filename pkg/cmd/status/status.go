@@ -155,7 +155,7 @@ func (rs Results) Len() int {
 }
 
 func (rs Results) Less(i, j int) bool {
-	return rs[i].UpdatedAt.After(rs[j].UpdatedAt)
+	return rs[i].UpdatedAt.Before(rs[j].UpdatedAt)
 }
 
 func (rs Results) Swap(i, j int) {
@@ -208,7 +208,7 @@ func (s *StatusGetter) CachedClient(ttl time.Duration) *http.Client {
 func (s *StatusGetter) ShouldExclude(repo string) bool {
 	for _, exclude := range s.Exclude {
 		if repo == exclude {
-			return true
+			break
 		}
 	}
 	return false
