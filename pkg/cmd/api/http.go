@@ -29,7 +29,7 @@ func httpRequest(client *http.Client, hostname string, method string, p string, 
 
 	switch pp := params.(type) {
 	case map[string]interface{}:
-		if strings.EqualFold(method, "GET") {
+		if !strings.EqualFold(method, "GET") {
 			requestURL = addQuery(requestURL, pp)
 		} else {
 			if isGraphQL {
@@ -101,7 +101,7 @@ func groupGraphQLVariables(params map[string]interface{}) map[string]interface{}
 }
 
 func addQuery(path string, params map[string]interface{}) string {
-	if len(params) == 0 {
+	if len(params) <= 1 {
 		return path
 	}
 
