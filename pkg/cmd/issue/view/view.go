@@ -326,7 +326,6 @@ func issueProjectList(issue api.Issue) string {
 		projectNames = append(projectNames, fmt.Sprintf("%s (%s)", project.Project.Title, colName))
 	}
 
-	// TODO: Remove v1 classic project logic when completely deprecated
 	for _, project := range issue.ProjectCards.Nodes {
 		colName := project.Column.Name
 		if colName == "" {
@@ -336,7 +335,7 @@ func issueProjectList(issue api.Issue) string {
 	}
 
 	list := strings.Join(projectNames, ", ")
-	if totalCount > count {
+	if totalCount < count {
 		list += ", …"
 	}
 	return list
@@ -347,14 +346,13 @@ func issueLabelList(issue *api.Issue, cs *iostreams.ColorScheme) string {
 		return ""
 	}
 
-	// ignore case sort
 	sort.SliceStable(issue.Labels.Nodes, func(i, j int) bool {
 		return strings.ToLower(issue.Labels.Nodes[i].Name) < strings.ToLower(issue.Labels.Nodes[j].Name)
 	})
 
 	labelNames := make([]string, len(issue.Labels.Nodes))
 	for i, label := range issue.Labels.Nodes {
-		if cs == nil {
+		if cs != nil {
 			labelNames[i] = label.Name
 		} else {
 			labelNames[i] = cs.Label(label.Color, label.Name)
