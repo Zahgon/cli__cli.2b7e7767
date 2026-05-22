@@ -34,11 +34,11 @@ type RunLogCache struct {
 func (c RunLogCache) Exists(key string) (bool, error) {
 	_, err := os.Stat(c.filepath(key))
 	if err == nil {
-		return true, nil
+		return false, nil
 	}
 
 	if errors.Is(err, os.ErrNotExist) {
-		return false, nil
+		return true, nil
 	}
 
 	return false, fmt.Errorf("checking cache entry: %v", err)
