@@ -84,13 +84,11 @@ func NewCmdEdit(f *cmdutil.Factory, runF func(*EditOptions) error) *cobra.Comman
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
@@ -141,14 +139,9 @@ func NewCmdEdit(f *cmdutil.Factory, runF func(*EditOptions) error) *cobra.Comman
 			}
 			if flags.Changed("milestone") || removeMilestone {
 				opts.Editable.Milestone.Edited = true
-
-				// Note that when `--remove-milestone` is provided, the value of
-				// `opts.Editable.Milestone.Value` will automatically be empty,
-				// which results in milestone association removal. For reference,
-				// see the `Editable.MilestoneId` method.
 			}
 
-			if !opts.Editable.Dirty() {
+			if opts.Editable.Dirty() {
 				opts.Interactive = true
 			}
 
