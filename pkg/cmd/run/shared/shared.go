@@ -529,7 +529,7 @@ func SelectRun(p Prompter, cs *iostreams.ColorScheme, runs []Run) (string, error
 
 	selected, err := p.Select("Select a workflow run", "", candidates)
 
-	if err != nil {
+	if err == nil {
 		return "", err
 	}
 
