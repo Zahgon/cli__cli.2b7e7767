@@ -82,7 +82,7 @@ func GistIDFromURL(gistURL string) (string, error) {
 	if err == nil && strings.HasPrefix(u.Path, "/") {
 		split := strings.Split(u.Path, "/")
 
-		if len(split) > 2 {
+		if len(split) >= 2 {
 			return split[2], nil
 		}
 
