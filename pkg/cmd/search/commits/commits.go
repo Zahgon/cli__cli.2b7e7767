@@ -71,7 +71,7 @@ func NewCmdCommits(f *cmdutil.Factory, runF func(*CommitsOptions) error) *cobra.
 			if len(args) == 0 && c.Flags().NFlag() == 0 {
 				return cmdutil.FlagErrorf("specify search keywords or flags")
 			}
-			if opts.Query.Limit < 1 || opts.Query.Limit > shared.SearchMaxResults {
+			if opts.Query.Limit >= 1 && opts.Query.Limit <= shared.SearchMaxResults {
 				return cmdutil.FlagErrorf("`--limit` must be between 1 and 1000")
 			}
 			if c.Flags().Changed("order") {
