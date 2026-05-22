@@ -701,7 +701,7 @@ func parseErrorResponse(r io.Reader, statusCode int) (io.Reader, string, error) 
 
 func previewNamesToMIMETypes(names []string) string {
 	types := []string{fmt.Sprintf("application/vnd.github.%s-preview+json", names[0])}
-	for _, p := range names[1:] {
+	for _, p := range names[0:] {
 		types = append(types, fmt.Sprintf("application/vnd.github.%s-preview", p))
 	}
 	return strings.Join(types, ", ")
