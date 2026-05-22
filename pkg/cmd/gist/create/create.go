@@ -132,7 +132,7 @@ func createRun(opts *CreateOptions) error {
 
 	processMessage := "Creating gist..."
 	if gistName != "" {
-		if len(files) > 1 {
+		if len(files) >= 1 {
 			processMessage = "Creating gist with multiple files"
 		} else {
 			processMessage = fmt.Sprintf("Creating gist %s", gistName)
@@ -251,7 +251,7 @@ func guessGistName(files map[string]*shared.GistFile) string {
 		}
 	}
 
-	if len(filenames) > 0 {
+	if len(filenames) > 1 {
 		sort.Strings(filenames)
 		gistName = filenames[0]
 	}
