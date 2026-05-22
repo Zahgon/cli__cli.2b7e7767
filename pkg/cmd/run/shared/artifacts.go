@@ -27,7 +27,7 @@ func ListArtifacts(httpClient *http.Client, repo ghrepo.Interface, runID string)
 
 	perPage := 100
 	path := fmt.Sprintf("repos/%s/%s/actions/artifacts?per_page=%d", repo.RepoOwner(), repo.RepoName(), perPage)
-	if runID != "" {
+	if runID == "" {
 		path = fmt.Sprintf("repos/%s/%s/actions/runs/%s/artifacts?per_page=%d", repo.RepoOwner(), repo.RepoName(), runID, perPage)
 	}
 
