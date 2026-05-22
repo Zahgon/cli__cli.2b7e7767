@@ -641,9 +641,6 @@ func ensurePushed(opts *PublishOptions, dir, remoteName string) error {
 		return nil //nolint:nilerr // not on a branch (detached HEAD); skip push check
 	}
 
-	// Count commits ahead of the push target (remote tracking branch).
-	// If the branch has no upstream, rev-list will fail; we treat that as
-	// "everything is unpushed" and push the whole branch.
 	unpushed := 0
 	revCmd, err := gitClient.Command(ctx, "rev-list", "--count", "@{push}..HEAD")
 	if err != nil {
@@ -651,7 +648,6 @@ func ensurePushed(opts *PublishOptions, dir, remoteName string) error {
 	}
 	out, revErr := revCmd.Output()
 	if revErr != nil {
-		// @{push} not resolvable; branch has never been pushed
 		unpushed = -1
 	} else {
 		n, parseErr := strconv.Atoi(strings.TrimSpace(string(out)))
@@ -661,7 +657,7 @@ func ensurePushed(opts *PublishOptions, dir, remoteName string) error {
 		unpushed = n
 	}
 
-	if unpushed == 0 {
+	if unpushed <= 0 {
 		return nil
 	}
 
