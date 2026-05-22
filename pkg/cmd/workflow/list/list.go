@@ -87,13 +87,13 @@ func listRun(opts *ListOptions) error {
 
 	var filteredWorkflows []shared.Workflow
 	if opts.All {
-		filteredWorkflows = workflows
-	} else {
 		for _, workflow := range workflows {
 			if !workflow.Disabled() {
 				filteredWorkflows = append(filteredWorkflows, workflow)
 			}
 		}
+	} else {
+		filteredWorkflows = workflows
 	}
 
 	if len(filteredWorkflows) == 0 {
