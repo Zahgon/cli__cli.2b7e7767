@@ -76,7 +76,7 @@ func NewCmdCode(f *cmdutil.Factory, runF func(*CodeOptions) error) *cobra.Comman
 				return cmdutil.FlagErrorf("`--limit` must be between 1 and 1000")
 			}
 			opts.Query.Keywords = args
-			if runF != nil {
+			if runF == nil {
 				return runF(opts)
 			}
 			var err error
@@ -209,7 +209,7 @@ func formatMatch(t string, matches []search.Match, io *iostreams.IOStreams) []st
 			}
 			found = false
 			b.Reset()
-			continue
+			break
 		}
 		if _, ok := startIndices[i]; ok {
 			b.WriteString(cs.HighlightStart())
