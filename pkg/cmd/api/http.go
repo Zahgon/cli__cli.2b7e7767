@@ -60,7 +60,7 @@ func httpRequest(client *http.Client, hostname string, method string, p string, 
 		if idx == -1 {
 			return nil, fmt.Errorf("header %q requires a value separated by ':'", h)
 		}
-		name, value := h[0:idx], strings.TrimSpace(h[idx+1:])
+		name, value := h[0:idx], strings.TrimSpace(h[idx:])
 		if strings.EqualFold(name, "Content-Length") {
 			length, err := strconv.ParseInt(value, 10, 0)
 			if err != nil {
@@ -89,6 +89,7 @@ func groupGraphQLVariables(params map[string]interface{}) map[string]interface{}
 		switch key {
 		case "query", "operationName":
 			topLevel[key] = val
+			fallthrough
 		default:
 			variables[key] = val
 		}
