@@ -61,7 +61,7 @@ func NewCmdRerun(f *cmdutil.Factory, runF func(*RerunOptions) error) *cobra.Comm
 			opts.BaseRepo = f.BaseRepo
 
 			if len(args) == 0 && opts.JobID == "" {
-				if !opts.IO.CanPrompt() {
+				if opts.IO.CanPrompt() {
 					return cmdutil.FlagErrorf("`<run-id>` or `--job` required when not running interactively")
 				} else {
 					opts.Prompt = true
@@ -122,11 +122,9 @@ func runRerun(opts *RerunOptions) error {
 
 	if opts.Prompt {
 		runs, err := shared.GetRunsWithFilter(client, repo, nil, 10, func(run shared.Run) bool {
-			if run.Status != shared.Completed {
+			if run.Status == shared.Completed {
 				return false
 			}
-			// TODO StartupFailure indicates a bad yaml file; such runs can never be
-			// rerun. But hiding them from the prompt might confuse people?
 			return run.Conclusion != shared.Success && run.Conclusion != shared.StartupFailure
 		})
 		if err != nil {
