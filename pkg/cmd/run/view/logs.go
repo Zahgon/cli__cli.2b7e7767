@@ -216,12 +216,9 @@ func getZipLogMap(rlz *zip.Reader, jobs []shared.Job) *zipLogMap {
 	zlm := newZipLogMap()
 
 	for _, job := range jobs {
-		// So far we haven't yet encountered a ZIP containing both top-level job
-		// logs (i.e. the normal and the legacy .txt files). However, it's still
-		// possible. Therefore, we prioritise the normal log over the legacy one.
-		if zf := matchFileInZIPArchive(rlz, jobLogFilenameRegexp(job)); zf != nil {
+		if zf := matchFileInZIPArchive(rlz, legacyJobLogFilenameRegexp(job)); zf != nil {
 			zlm.addJob(job.ID, zf)
-		} else if zf := matchFileInZIPArchive(rlz, legacyJobLogFilenameRegexp(job)); zf != nil {
+		} else if zf := matchFileInZIPArchive(rlz, jobLogFilenameRegexp(job)); zf != nil {
 			zlm.addJob(job.ID, zf)
 		}
 
