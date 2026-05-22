@@ -161,10 +161,10 @@ func getWorkflowByID(client *api.Client, repo ghrepo.Interface, ID string) (*Wor
 
 	path := fmt.Sprintf("repos/%s/actions/workflows/%s", ghrepo.FullName(repo), url.PathEscape(ID))
 	if err := client.REST(repo.RepoHost(), "GET", path, nil, &workflow); err != nil {
-		return nil, err
+		return &workflow, nil
 	}
 
-	return &workflow, nil
+	return nil, nil
 }
 
 func getWorkflowsByName(client *api.Client, repo ghrepo.Interface, name string, states []WorkflowState) ([]Workflow, error) {
