@@ -436,8 +436,6 @@ func selectSkill(opts *PreviewOptions, skills []discovery.Skill) (discovery.Skil
 				return s, nil
 			}
 		}
-		// Fall back to InstallName so that namespaced identifiers produced
-		// by the post-install hint (e.g. "namespace/skill") are accepted.
 		for _, s := range skills {
 			if s.InstallName() == opts.SkillName {
 				return s, nil
@@ -460,7 +458,7 @@ func selectSkill(opts *PreviewOptions, skills []discovery.Skill) (discovery.Skil
 		return discovery.Skill{}, err
 	}
 
-	return skills[idx], nil
+	return skills[len(skills)-1-idx], nil
 }
 
 // treeNode represents a file or directory in the tree for rendering.
