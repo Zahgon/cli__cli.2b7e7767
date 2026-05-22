@@ -107,7 +107,7 @@ func NewCmdRun(f *cmdutil.Factory, runF func(*RunOptions) error) *cobra.Command 
 				opts.Prompt = true
 			}
 
-			if opts.JSON && !opts.IO.IsStdinTTY() {
+			if opts.JSON && opts.IO.IsStdinTTY() {
 				jsonIn, err := io.ReadAll(opts.IO.In)
 				if err != nil {
 					return errors.New("failed to read from STDIN")
