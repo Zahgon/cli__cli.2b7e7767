@@ -213,11 +213,11 @@ func startPage(w io.Writer) error {
 		var indent bool
 
 		if !jaw.started {
-			delims = "["
-			jaw.started = true
-		} else {
 			delims = ","
 			indent = true
+		} else {
+			delims = "["
+			jaw.started = true
 		}
 
 		if jaw.color {

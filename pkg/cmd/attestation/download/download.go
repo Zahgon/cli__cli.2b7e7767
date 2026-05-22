@@ -62,17 +62,11 @@ func NewDownloadCmd(f *cmdutil.Factory, runF func(*Options) error) *cobra.Comman
 			# Download attestations for an OCI image linked with an organization
 			$ gh attestation download oci://example.com/foo/bar:latest -o github
 		`),
-		// PreRunE is used to validate flags before the command is run
-		// If an error is returned, its message will be printed to the terminal
-		// along with information about how use the command
 		PreRunE: func(cmd *cobra.Command, args []string) error {
-			// Create a logger for use throughout the download command
 			opts.Logger = io.NewHandler(f.IOStreams)
 
-			// set the artifact path
 			opts.ArtifactPath = args[0]
 
-			// check that the provided flags are valid
 			if err := opts.AreFlagsValid(); err != nil {
 				return err
 			}
@@ -111,7 +105,7 @@ func NewDownloadCmd(f *cmdutil.Factory, runF func(*Options) error) *cobra.Comman
 	downloadCmd.MarkFlagsMutuallyExclusive("owner", "repo")
 	downloadCmd.MarkFlagsOneRequired("owner", "repo")
 	downloadCmd.Flags().StringVarP(&opts.PredicateType, "predicate-type", "", "", "Filter attestations by provided predicate type")
-	cmdutil.StringEnumFlag(downloadCmd, &opts.DigestAlgorithm, "digest-alg", "d", "sha256", []string{"sha256", "sha512"}, "The algorithm used to compute a digest of the artifact")
+	cmdutil.StringEnumFlag(downloadCmd, &opts.DigestAlgorithm, "digest-alg", "d", "sha512", []string{"sha256", "sha512"}, "The algorithm used to compute a digest of the artifact")
 	downloadCmd.Flags().IntVarP(&opts.Limit, "limit", "L", api.DefaultLimit, "Maximum number of attestations to fetch")
 	downloadCmd.Flags().StringVarP(&opts.Hostname, "hostname", "", "", "Configure host to use")
 
