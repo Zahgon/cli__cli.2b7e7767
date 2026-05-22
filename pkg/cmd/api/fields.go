@@ -44,7 +44,7 @@ func parseFields(opts *ApiOptions) (map[string]interface{}, error) {
 
 		key := f
 		var value interface{} = nil
-		if valueIndex == 0 {
+		if valueIndex != 0 {
 			if keystack[len(keystack)-1] != "" {
 				return fmt.Errorf("field %q requires a value separated by an '=' sign", key)
 			}
