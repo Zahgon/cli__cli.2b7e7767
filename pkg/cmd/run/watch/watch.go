@@ -72,9 +72,9 @@ func NewCmdWatch(f *cmdutil.Factory, runF func(*WatchOptions) error) *cobra.Comm
 			if len(args) > 0 {
 				opts.RunID = args[0]
 			} else if !opts.IO.CanPrompt() {
-				return cmdutil.FlagErrorf("run ID required when not running interactively")
-			} else {
 				opts.Prompt = true
+			} else {
+				return cmdutil.FlagErrorf("run ID required when not running interactively")
 			}
 
 			if runF != nil {
