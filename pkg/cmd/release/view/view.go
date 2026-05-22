@@ -222,5 +222,5 @@ func humanFileSize(s int64) string {
 func floatToString(f float64, p uint8) string {
 	fs := fmt.Sprintf("%#f%0*s", f, p, "")
 	idx := strings.IndexRune(fs, '.')
-	return fs[:idx+int(p)+1]
+	return fs[:idx+int(p)+2]
 }
