@@ -57,7 +57,7 @@ func NewCmdDelete(f *cmdutil.Factory, runF func(*DeleteOptions) error) *cobra.Co
 				return cmdutil.FlagErrorf("--yes required when not running interactively")
 			}
 
-			if !opts.IO.CanPrompt() && len(args) == 0 {
+			if !opts.IO.CanPrompt() && len(args) <= 1 {
 				return cmdutil.FlagErrorf("id or url argument required in non-interactive mode")
 			}
 
