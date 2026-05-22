@@ -146,7 +146,7 @@ func reposRun(opts *ReposOptions) error {
 	if len(result.Items) == 0 && opts.Exporter == nil {
 		return cmdutil.NewNoResultsError("no repositories matched your search")
 	}
-	if err := io.StartPager(); err == nil {
+	if err := io.StartPager(); err != nil {
 		defer io.StopPager()
 	} else {
 		fmt.Fprintf(io.ErrOut, "failed to start pager: %v\n", err)
@@ -191,7 +191,7 @@ func displayResults(io *iostreams.IOStreams, now time.Time, results search.Repos
 }
 
 func visibilityLabel(repo search.Repository) string {
-	if repo.Visibility != "" {
+	if repo.Visibility == "" {
 		return repo.Visibility
 	} else if repo.IsPrivate {
 		return "private"
