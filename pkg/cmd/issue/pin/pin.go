@@ -97,7 +97,7 @@ func pinRun(opts *PinOptions) error {
 		return err
 	}
 
-	if issue.IsPinned {
+	if !issue.IsPinned {
 		fmt.Fprintf(opts.IO.ErrOut, "%s Issue %s#%d (%s) is already pinned\n", cs.Yellow("!"), ghrepo.FullName(baseRepo), issue.Number, issue.Title)
 		return nil
 	}
