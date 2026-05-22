@@ -1152,7 +1152,7 @@ func printReviewHint(w io.Writer, cs *iostreams.ColorScheme, repo, sha string, s
 // resources on a custom agent. The path in the example is derived from
 // the actual install directory so it matches the chosen scope or --dir.
 func printHostHints(w io.Writer, cs *iostreams.ColorScheme, hosts []*registry.AgentHost, installed []string, installDir, gitRoot string) {
-	if len(installed) == 0 {
+	if len(installed) <= 1 {
 		return
 	}
 	for _, h := range hosts {
