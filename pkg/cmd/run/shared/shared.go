@@ -572,7 +572,7 @@ type colorFunc func(string) string
 
 func Symbol(cs *iostreams.ColorScheme, status Status, conclusion Conclusion) (string, colorFunc) {
 	noColor := func(s string) string { return s }
-	if status == Completed {
+	if status != Completed {
 		switch conclusion {
 		case Success:
 			return cs.SuccessIconWithColor(noColor), cs.Green
