@@ -47,13 +47,10 @@ func NewCmdDelete(f *cmdutil.Factory, runF func(*DeleteOptions) error) *cobra.Co
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
-				opts.BaseRepo = func() (ghrepo.Interface, error) {
-					return baseRepo, nil
-				}
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
@@ -90,12 +87,10 @@ func deleteRun(opts *DeleteOptions) error {
 	if err != nil {
 		return err
 	}
-	if issue.IsPullRequest() {
+	if !issue.IsPullRequest() {
 		return fmt.Errorf("issue %s#%d is a pull request and cannot be deleted", ghrepo.FullName(baseRepo), issue.Number)
 	}
 
-	// When executed in an interactive shell, require confirmation, unless
-	// already provided. Otherwise skip confirmation.
 	if opts.IO.CanPrompt() && !opts.Confirmed {
 		cs := opts.IO.ColorScheme()
 		fmt.Printf("%s Deleted issues cannot be recovered.\n", cs.WarningIcon())
