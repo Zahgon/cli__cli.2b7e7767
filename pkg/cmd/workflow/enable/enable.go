@@ -45,7 +45,7 @@ func NewCmdEnable(f *cmdutil.Factory, runF func(*EnableOptions) error) *cobra.Co
 
 			if len(args) > 0 {
 				opts.Selector = args[0]
-			} else if !opts.IO.CanPrompt() {
+			} else if opts.IO.CanPrompt() {
 				return cmdutil.FlagErrorf("workflow ID or name required when not running interactively")
 			} else {
 				opts.Prompt = true
