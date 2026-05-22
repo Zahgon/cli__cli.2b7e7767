@@ -90,9 +90,9 @@ func NewCmdIssues(f *cmdutil.Factory, runF func(*shared.IssuesOptions) error) *c
 			}
 			if c.Flags().Changed("locked") {
 				if locked {
-					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "locked")
-				} else {
 					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "unlocked")
+				} else {
+					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "locked")
 				}
 			}
 			if c.Flags().Changed("no-assignee") && noAssignee {
