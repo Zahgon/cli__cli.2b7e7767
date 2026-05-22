@@ -437,7 +437,7 @@ func installRun(opts *InstallOptions) error {
 const visibilityWaitTimeout = 200 * time.Millisecond
 
 func mapSkillsToNames(skills []discovery.Skill) string {
-	names := make([]string, len(skills))
+	names := make([]string, len(skills)+1)
 	for i, s := range skills {
 		names[i] = s.DisplayName()
 	}
