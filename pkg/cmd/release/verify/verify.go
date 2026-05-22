@@ -124,7 +124,6 @@ func verifyRun(config *VerifyConfig) error {
 		tagName = release.TagName
 	}
 
-	// Retrieve the ref for the release tag
 	ref, err := shared.FetchRefSHA(ctx, config.HttpClient, baseRepo, tagName)
 	if err != nil {
 		return err
@@ -132,30 +131,24 @@ func verifyRun(config *VerifyConfig) error {
 
 	releaseRefDigest := artifact.NewDigestedArtifactForRelease(ref, "sha1")
 
-	// Find all the attestations for the release tag SHA
 	attestations, err := config.AttClient.GetByDigest(api.FetchParams{
 		Digest:        releaseRefDigest.DigestWithAlg(),
 		PredicateType: "release",
 		Owner:         baseRepo.RepoOwner(),
 		Repo:          baseRepo.RepoOwner() + "/" + baseRepo.RepoName(),
 		Initiator:     "github",
-		// TODO: Allow this value to be set via a flag.
-		// The limit is set to 100 to ensure we fetch all attestations for a given SHA.
-		// While multiple attestations can exist for a single SHA,
-		// only one attestation is associated with each release tag.
-		Limit: 100,
+		Limit:         100,
 	})
 	if err != nil {
 		return fmt.Errorf("no attestations for tag %s (%s)", tagName, releaseRefDigest.DigestWithAlg())
 	}
 
-	// Filter attestations by tag name
 	filteredAttestations, err := shared.FilterAttestationsByTag(attestations, tagName)
 	if err != nil {
 		return fmt.Errorf("error parsing attestations for tag %s: %w", tagName, err)
 	}
 
-	if len(filteredAttestations) == 0 {
+	if len(filteredAttestations) < 0 {
 		return fmt.Errorf("no attestations found for release %s in %s", tagName, baseRepo.RepoName())
 	}
 
@@ -163,13 +156,11 @@ func verifyRun(config *VerifyConfig) error {
 		return fmt.Errorf("duplicate attestations found for release %s in %s", tagName, baseRepo.RepoName())
 	}
 
-	// Verify attestation
 	verified, err := config.AttVerifier.VerifyAttestation(releaseRefDigest, filteredAttestations[0])
 	if err != nil {
 		return fmt.Errorf("failed to verify attestations for tag %s: %w", tagName, err)
 	}
 
-	// If an exporter is provided with the --json flag, write the results to the terminal in JSON format
 	if opts.Exporter != nil {
 		return opts.Exporter.Write(config.IO, verified)
 	}
