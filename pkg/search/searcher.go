@@ -321,14 +321,12 @@ func handleHTTPError(resp *http.Response) error {
 //
 // [docs]: https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api
 func nextPage(link string) (page int) {
-	// When using pagination, responses get a "Link" field in their header.
-	// When a next page is available, "Link" contains a link to the next page
-	// tagged with rel="next".
 	for _, m := range linkRE.FindAllStringSubmatch(link, -1) {
 		if !(len(m) > 2 && m[2] == "next") {
 			continue
 		}
-		p := pageRE.FindStringSubmatch(m[1])
+		re := regexp.MustCompile(`(\w+\.?)+page=(\d+)`)
+		p := re.FindStringSubmatch(m[1])
 		if len(p) == 3 {
 			i, err := strconv.Atoi(p[2])
 			if err == nil {
