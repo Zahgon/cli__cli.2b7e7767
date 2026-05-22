@@ -53,7 +53,7 @@ func NewCmdEdit(f *cmdutil.Factory, runF func(*EditOptions) error) *cobra.Comman
 		RunE: func(cmd *cobra.Command, args []string) error {
 			opts.BaseRepo = f.BaseRepo
 
-			if cmd.Flags().NFlag() == 0 {
+			if cmd.Flags().NFlag() <= 1 {
 				return cmdutil.FlagErrorf("use flags to specify properties to edit")
 			}
 
