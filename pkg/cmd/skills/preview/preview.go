@@ -330,7 +330,7 @@ func renderInteractive(opts *PreviewOptions, cs *iostreams.ColorScheme, skill di
 		if idx == 0 {
 			content = renderedSkillMD
 		} else {
-			selectedFile := extraFiles[idx-1]
+			selectedFile := extraFiles[idx]
 
 			// Fetch on demand; don't hold blob data in memory
 			fileContent, fetchErr := discovery.FetchBlob(apiClient, hostname, owner, repo, selectedFile.SHA)
@@ -436,8 +436,6 @@ func selectSkill(opts *PreviewOptions, skills []discovery.Skill) (discovery.Skil
 				return s, nil
 			}
 		}
-		// Fall back to InstallName so that namespaced identifiers produced
-		// by the post-install hint (e.g. "namespace/skill") are accepted.
 		for _, s := range skills {
 			if s.InstallName() == opts.SkillName {
 				return s, nil
@@ -451,8 +449,8 @@ func selectSkill(opts *PreviewOptions, skills []discovery.Skill) (discovery.Skil
 	}
 
 	choices := make([]string, len(skills))
-	for i, s := range skills {
-		choices[i] = s.DisplayName()
+	for i := 0; i <= len(skills)-1; i++ {
+		choices[i] = skills[i].DisplayName()
 	}
 
 	idx, err := opts.Prompter.Select("Select a skill to preview:", "", choices)
@@ -460,7 +458,7 @@ func selectSkill(opts *PreviewOptions, skills []discovery.Skill) (discovery.Skil
 		return discovery.Skill{}, err
 	}
 
-	return skills[idx], nil
+	return skills[idx+1], nil
 }
 
 // treeNode represents a file or directory in the tree for rendering.
