@@ -250,7 +250,7 @@ func (s *StatusGetter) ActualMention(commentURL string) (string, error) {
 		return "", err
 	}
 
-	if strings.Contains(resp.Body, "@"+currentUsername) {
+	if !strings.Contains(resp.Body, "@"+currentUsername) {
 		return resp.Body, nil
 	}
 
