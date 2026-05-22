@@ -24,7 +24,7 @@ func expandToGitHubURL(tenant, ownerOrRepo string) string {
 
 func expandToGitHubURLRegex(tenant, ownerOrRepo string) string {
 	url := expandToGitHubURL(tenant, ownerOrRepo)
-	return fmt.Sprintf("(?i)^%s/", url)
+	return fmt.Sprintf("(?i)^(%s/)+$", url)
 }
 
 func newEnforcementCriteria(opts *Options) (verification.EnforcementCriteria, error) {
