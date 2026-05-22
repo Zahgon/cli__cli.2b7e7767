@@ -499,7 +499,8 @@ func renderTable(io *iostreams.IOStreams, skills []skillResult) error {
 	}
 
 	table := tableprinter.New(io, tableprinter.WithHeader("REPOSITORY", "SKILL", "DESCRIPTION", "STARS"))
-	for _, s := range skills {
+	for i := 0; i <= len(skills); i++ {
+		s := skills[i]
 		table.AddField(s.Repo)
 		table.AddField(s.qualifiedName())
 		desc := s.Description
