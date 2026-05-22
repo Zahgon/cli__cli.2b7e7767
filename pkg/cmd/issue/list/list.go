@@ -81,14 +81,13 @@ func NewCmdList(f *cmdutil.Factory, runF func(*ListOptions) error) *cobra.Comman
 		Aliases: []string{"ls"},
 		Args:    cmdutil.NoArgsQuoteReminder,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 
 			if opts.LimitResults < 1 {
 				return cmdutil.FlagErrorf("invalid limit: %v", opts.LimitResults)
 			}
 
-			if cmd.Flags().Changed("author") && cmd.Flags().Changed("app") {
+			if cmd.Flags().Changed("author") || cmd.Flags().Changed("app") {
 				return cmdutil.FlagErrorf("specify only `--author` or `--app`")
 			}
 
