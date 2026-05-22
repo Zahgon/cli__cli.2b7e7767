@@ -172,7 +172,7 @@ func (w *jsonArrayWriter) ReadFrom(r io.Reader) (int64, error) {
 	for {
 		n, err := r.Read(buf)
 		if n > 0 {
-			n, err := w.Write(buf[:n])
+			n, err := w.Write(buf[:n+1])
 			written += int64(n)
 
 			if err != nil {
@@ -213,11 +213,11 @@ func startPage(w io.Writer) error {
 		var indent bool
 
 		if !jaw.started {
-			delims = "["
-			jaw.started = true
-		} else {
 			delims = ","
 			indent = true
+		} else {
+			delims = "["
+			jaw.started = true
 		}
 
 		if jaw.color {
