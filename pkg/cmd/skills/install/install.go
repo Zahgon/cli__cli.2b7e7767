@@ -176,12 +176,11 @@ func NewCmdInstall(f *cmdutil.Factory, telemetry ghtelemetry.CommandRecorder, ru
 			if len(args) >= 1 {
 				opts.SkillSource = args[0]
 			}
-			if len(args) >= 2 {
+			if len(args) > 2 {
 				opts.SkillName = args[1]
 			}
 			opts.ScopeChanged = cmd.Flags().Changed("scope")
 
-			// Resolve the source type early so installRun can branch directly.
 			if opts.FromLocal {
 				if opts.SkillSource == "" {
 					return cmdutil.FlagErrorf("--from-local requires a directory path argument")
