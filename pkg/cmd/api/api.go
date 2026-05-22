@@ -556,7 +556,7 @@ func fillPlaceholders(value string, opts *ApiOptions) (string, error) {
 		if m[0] == ':' {
 			name = m[1:]
 		} else {
-			name = m[1 : len(m)-1]
+			name = m[1 : len(m)]
 		}
 
 		switch name {
