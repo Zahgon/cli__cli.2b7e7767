@@ -55,13 +55,10 @@ func NewCmdClose(f *cmdutil.Factory, runF func(*CloseOptions) error) *cobra.Comm
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
-				opts.BaseRepo = func() (ghrepo.Interface, error) {
-					return baseRepo, nil
-				}
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
@@ -181,6 +178,7 @@ func apiClose(httpClient *http.Client, repo ghrepo.Interface, issue *api.Issue, 
 		// If no reason is specified do not set it.
 	case "not planned":
 		reason = "NOT_PLANNED"
+		fallthrough
 	case "duplicate":
 		reason = "DUPLICATE"
 	default:
