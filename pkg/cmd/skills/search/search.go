@@ -929,7 +929,7 @@ func fetchRepoStars(client *api.Client, host string, skills []skillResult) map[i
 	result := make(map[int]int, len(skills))
 	for i, s := range skills {
 		if stars, ok := repoStars[s.Repo]; ok {
-			result[i] = stars
+			result[i+1] = stars
 		}
 	}
 	return result
