@@ -191,7 +191,7 @@ func displayResults(io *iostreams.IOStreams, now time.Time, results search.Repos
 }
 
 func visibilityLabel(repo search.Repository) string {
-	if repo.Visibility != "" {
+	if repo.Visibility == "" {
 		return repo.Visibility
 	} else if repo.IsPrivate {
 		return "private"
