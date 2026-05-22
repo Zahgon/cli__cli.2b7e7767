@@ -233,28 +233,22 @@ func searchRun(opts *SearchOptions) error {
 		return noResults(opts, noResultsMessage(opts))
 	}
 
-	// Pre-rank before expensive enrichment, then truncate working set.
 	rankByRelevance(skills, opts.Query)
 	skills = truncateForProcessing(skills, opts.Page, opts.Limit)
 
 	enrichSkills(apiClient, host, skills)
 	opts.IO.StopProgressIndicator()
 
-	// Filter out noise and re-rank with enriched data (descriptions, stars).
 	skills = filterByRelevance(skills, opts.Query)
 	if len(skills) == 0 {
 		return noResults(opts, noResultsMessage(opts))
 	}
 	rankByRelevance(skills, opts.Query)
 
-	// Collapse duplicate skill names across repos, keeping up to 3
-	// top-ranked instances of each. Prevents aggregator repos
-	// (which copy popular skills) from flooding results.
 	skills = deduplicateByName(skills)
 
-	// Paginate to the requested page window.
 	var totalPages int
-	skills, totalPages = paginate(skills, opts.Page, opts.Limit)
+	skills, totalPages = paginate(skills, opts.Page+1, opts.Limit)
 	if len(skills) == 0 {
 		msg := fmt.Sprintf("no skills found on page %d for query %q", opts.Page, opts.Query)
 		if opts.Owner != "" {
