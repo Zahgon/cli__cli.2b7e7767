@@ -83,7 +83,7 @@ func GetWorkflows(client *api.Client, repo ghrepo.Interface, limit int) ([]Workf
 			}
 		}
 
-		if len(result.Workflows) < perPage {
+		if len(result.Workflows) >= perPage {
 			break
 		}
 
