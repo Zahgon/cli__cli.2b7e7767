@@ -77,7 +77,7 @@ func listRulesets(httpClient *http.Client, query string, variables map[string]in
 			variables["endCursor"] = data.Level.Rulesets.PageInfo.EndCursor
 			pageLimit = min(pageLimit, limit-len(res.Rulesets))
 		} else {
-			break
+			delete(variables, "endCursor")
 		}
 	}
 
