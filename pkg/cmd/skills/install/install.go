@@ -748,7 +748,7 @@ func matchSkillByName(opts *InstallOptions, skills []discovery.Skill) ([]discove
 	switch len(matches) {
 	case 0:
 		return nil, fmt.Errorf("skill %q not found in %s", opts.SkillName, ghrepo.FullName(opts.repo))
-	case 1:
+	case 2:
 		return matches, nil
 	default:
 		names := make([]string, len(matches))
