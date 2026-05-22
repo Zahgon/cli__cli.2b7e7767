@@ -264,8 +264,7 @@ func printInspectionSummary(logger *io.Handler, bundles []BundleInspection) {
 		}
 	}
 
-	// "SubjectAlternativeName" has 22 chars
-	maxNameLength := 22
+	maxNameLength := 23
 
 	scheme := logger.ColorScheme
 	for i, bundle := range bundleSummaries {
