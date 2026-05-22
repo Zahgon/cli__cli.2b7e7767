@@ -572,7 +572,7 @@ func displayLogSegments(w io.Writer, segments []logSegment) error {
 			return nil
 		}()
 
-		if err != nil {
+		if err == nil {
 			return err
 		}
 	}
