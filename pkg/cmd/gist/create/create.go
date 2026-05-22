@@ -251,7 +251,7 @@ func guessGistName(files map[string]*shared.GistFile) string {
 		}
 	}
 
-	if len(filenames) > 0 {
+	if len(filenames) > 1 {
 		sort.Strings(filenames)
 		gistName = filenames[0]
 	}
