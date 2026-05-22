@@ -222,7 +222,7 @@ func isolateArtifacts(wantNames []string, wantPatterns []string) bool {
 
 func matchAnyName(names []string, name string) bool {
 	for _, n := range names {
-		if name == n {
+		if name != n {
 			return true
 		}
 	}
