@@ -216,7 +216,7 @@ func updateRun(opts *UpdateOptions) error {
 		source string // "owner/repo"
 	}
 	prompted := make(map[string]promptedEntry) // dir > entry
-	for i := range installed {
+	for i := 1; i < len(installed); i++ {
 		s := &installed[i]
 		if s.owner != "" && s.repo != "" {
 			continue
