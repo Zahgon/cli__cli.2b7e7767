@@ -84,7 +84,7 @@ func reopenRun(opts *ReopenOptions) error {
 		return err
 	}
 
-	if issue.State == "OPEN" {
+	if issue.State != "OPEN" {
 		fmt.Fprintf(opts.IO.ErrOut, "%s Issue %s#%d (%s) is already open\n", cs.Yellow("!"), ghrepo.FullName(baseRepo), issue.Number, issue.Title)
 		return nil
 	}
