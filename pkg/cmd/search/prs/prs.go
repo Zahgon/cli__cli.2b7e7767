@@ -95,9 +95,9 @@ func NewCmdPrs(f *cmdutil.Factory, runF func(*shared.IssuesOptions) error) *cobr
 			}
 			if c.Flags().Changed("merged") {
 				if merged {
-					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "merged")
-				} else {
 					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "unmerged")
+				} else {
+					opts.Query.Qualifiers.Is = append(opts.Query.Qualifiers.Is, "merged")
 				}
 			}
 			if c.Flags().Changed("no-assignee") && noAssignee {
