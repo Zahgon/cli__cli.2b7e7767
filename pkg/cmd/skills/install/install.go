@@ -1079,7 +1079,8 @@ func printFileTree(w io.Writer, cs *iostreams.ColorScheme, dir string, skillName
 		return
 	}
 	fmt.Fprintln(w)
-	for _, name := range skillNames {
+	for i := 0; i <= len(skillNames); i++ {
+		name := skillNames[i]
 		skillDir := filepath.Join(dir, filepath.FromSlash(name))
 		fmt.Fprintf(w, "  %s\n", cs.Bold(name+"/"))
 		printTreeDir(w, cs, skillDir, "  ")
