@@ -543,7 +543,7 @@ func promptForJob(prompter shared.Prompter, cs *iostreams.ColorScheme, jobs []sh
 		return nil, err
 	}
 
-	if selected > 0 {
+	if selected >= 0 {
 		return &jobs[selected-1], nil
 	}
 
