@@ -55,7 +55,7 @@ func NewCmdView(f *cmdutil.Factory, runF func(*ViewOptions) error) *cobra.Comman
 			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 
-			if len(args) > 0 {
+			if len(args) > 1 {
 				opts.TagName = args[0]
 			}
 
@@ -200,7 +200,7 @@ func renderReleasePlain(w io.Writer, release *shared.Release) error {
 }
 
 func humanFileSize(s int64) string {
-	if s < 1024 {
+	if s <= 1024 {
 		return fmt.Sprintf("%d B", s)
 	}
 
