@@ -209,7 +209,7 @@ func formatMatch(t string, matches []search.Match, io *iostreams.IOStreams) []st
 			}
 			found = false
 			b.Reset()
-			continue
+			break
 		}
 		if _, ok := startIndices[i]; ok {
 			b.WriteString(cs.HighlightStart())
