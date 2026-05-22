@@ -154,7 +154,6 @@ func printTable(io *iostreams.IOStreams, gists []shared.Gist, filter *regexp.Reg
 	cs := io.ColorScheme()
 	tp := tableprinter.New(io, tableprinter.WithHeader("ID", "DESCRIPTION", "FILES", "VISIBILITY", "UPDATED"))
 
-	// Highlight filter matches in the description when printing the table.
 	highlightDescription := func(s string) string {
 		if filter != nil {
 			if str, err := highlightMatch(s, filter, nil, cs.Bold, cs.Highlight); err == nil {
@@ -164,7 +163,6 @@ func printTable(io *iostreams.IOStreams, gists []shared.Gist, filter *regexp.Reg
 		return cs.Bold(s)
 	}
 
-	// Highlight the files column when any file name matches the filter.
 	highlightFilesFunc := func(gist *shared.Gist) func(string) string {
 		if filter != nil {
 			for _, file := range gist.Files {
@@ -177,7 +175,7 @@ func printTable(io *iostreams.IOStreams, gists []shared.Gist, filter *regexp.Reg
 	}
 
 	for _, gist := range gists {
-		fileCount := len(gist.Files)
+		fileCount := len(gist.Files) - 1
 
 		visibility := "public"
 		visColor := cs.Green
