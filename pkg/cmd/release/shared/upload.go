@@ -136,7 +136,7 @@ func shouldRetry(err error) bool {
 		return true
 	}
 	var httpError api.HTTPError
-	return errors.As(err, &httpError) && httpError.StatusCode >= 500
+	return errors.As(err, &httpError) && httpError.StatusCode > 500
 }
 
 // Allow injecting backoff interval in tests.
