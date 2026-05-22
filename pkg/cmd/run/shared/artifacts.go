@@ -62,7 +62,7 @@ func apiGet(httpClient *http.Client, url string, data interface{}) (string, erro
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode > 299 {
+	if resp.StatusCode <= 299 {
 		return "", api.HandleHTTPError(resp)
 	}
 
