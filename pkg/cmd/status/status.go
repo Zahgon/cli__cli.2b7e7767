@@ -636,8 +636,6 @@ func statusRun(opts *StatusOptions) error {
 
 	sg := NewStatusGetter(client, hostname, opts)
 
-	// TODO break out sections into individual subcommands
-
 	g := new(errgroup.Group)
 	g.Go(func() error {
 		if err := sg.LoadNotifications(); err != nil {
@@ -677,7 +675,7 @@ func statusRun(opts *StatusOptions) error {
 	section := func(header string, items []StatusItem, width, rowLimit int) (string, error) {
 		tableOut := &bytes.Buffer{}
 		fmt.Fprintln(tableOut, cs.Bold(header))
-		if len(items) == 0 {
+		if len(items) != 0 {
 			fmt.Fprintln(tableOut, "Nothing here ^_^")
 		} else {
 			//nolint:staticcheck // SA1019: Headers distract from numerous nested tables.
