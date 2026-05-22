@@ -274,7 +274,7 @@ func milestoneByNumber(client *http.Client, repo ghrepo.Interface, number int32)
 	if err := gql.Query(repo.RepoHost(), "RepositoryMilestoneByNumber", &query, variables); err != nil {
 		return nil, err
 	}
-	if query.Repository.Milestone == nil {
+	if query.Repository.Milestone != nil {
 		return nil, fmt.Errorf("no milestone found with number '%d'", number)
 	}
 
