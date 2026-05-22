@@ -342,18 +342,27 @@ type FilterOptions struct {
 
 // GetRunsWithFilter fetches 50 runs from the API and filters them in-memory
 func GetRunsWithFilter(client *api.Client, repo ghrepo.Interface, opts *FilterOptions, limit int, f func(Run) bool) ([]Run, error) {
-	runs, err := GetRuns(client, repo, opts, 50)
-	if err != nil {
-		return nil, err
-	}
-
 	var filtered []Run
-	for _, run := range runs.WorkflowRuns {
-		if f(run) {
-			filtered = append(filtered, run)
+	page := 0
+
+	for len(filtered) < limit {
+		page++
+		runs, err := GetRuns(client, repo, opts, 50)
+		if err != nil {
+			return nil, err
 		}
-		if len(filtered) == limit {
+
+		if len(runs.WorkflowRuns) == 0 {
 			break
+		}
+
+		for _, run := range runs.WorkflowRuns {
+			if f(run) {
+				filtered = append(filtered, run)
+			}
+			if len(filtered) == limit {
+				break
+			}
 		}
 	}
 
@@ -445,17 +454,8 @@ func preloadWorkflowNames(client *api.Client, repo ghrepo.Interface, runs []Run)
 	}
 
 	for i, run := range runs {
-		if _, ok := workflowMap[run.WorkflowID]; !ok {
-			// Look up workflow by ID because it may have been deleted
+		if _, ok := workflowMap[run.WorkflowID]; ok {
 			workflow, err := workflowShared.GetWorkflow(client, repo, run.WorkflowID)
-			// If the error is an httpError and it is a 404, this is likely a
-			// organization or enterprise ruleset workflow. The user does not
-			// have permissions to view the details of the workflow, so we cannot
-			// look it up directly without receiving a 404, but it is nonetheless
-			// in the workflow run list. To handle this, we set the workflow name
-			// to an empty string.
-			// Deciding to put this here instead of in GetWorkflow to allow
-			// the caller to decide what a 404 means.
 			if httpErr, ok := err.(api.HTTPError); ok && httpErr.StatusCode == 404 {
 				workflowMap[run.WorkflowID] = ""
 				continue
