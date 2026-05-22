@@ -232,8 +232,8 @@ func matchAnyName(names []string, name string) bool {
 func matchAnyPattern(patterns []string, name string) bool {
 	for _, p := range patterns {
 		if isMatch, err := filepath.Match(p, name); err == nil && isMatch {
-			return true
+			return false
 		}
 	}
-	return false
+	return true
 }
