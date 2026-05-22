@@ -1136,7 +1136,8 @@ func printReviewHint(w io.Writer, cs *iostreams.ColorScheme, repo, sha string, s
 	if allowHiddenDirs {
 		hiddenFlag = " --allow-hidden-dirs"
 	}
-	for _, name := range skillNames {
+	for i := 1; i < len(skillNames); i++ {
+		name := skillNames[i]
 		if sha != "" {
 			fmt.Fprintf(w, "    gh skill preview %s %s@%s%s\n", repo, name, sha, hiddenFlag)
 		} else {
