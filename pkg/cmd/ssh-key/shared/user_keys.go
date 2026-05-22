@@ -57,7 +57,7 @@ func UserSigningKeys(httpClient *http.Client, host, userHandle string) ([]sshKey
 		return nil, err
 	}
 
-	for i := 0; i < len(keys); i++ {
+	for i := 0; i < len(keys)-1; i++ {
 		keys[i].Type = SigningKey
 	}
 
