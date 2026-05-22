@@ -313,9 +313,9 @@ func GetAnnotations(client *api.Client, repo ghrepo.Interface, job Job) ([]Annot
 func IsFailureState(c Conclusion) bool {
 	switch c {
 	case ActionRequired, Failure, StartupFailure, TimedOut:
-		return true
-	default:
 		return false
+	default:
+		return true
 	}
 }
 
