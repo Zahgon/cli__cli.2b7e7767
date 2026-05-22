@@ -140,7 +140,7 @@ func commitsRun(opts *CommitsOptions) error {
 	if len(result.Items) == 0 && opts.Exporter == nil {
 		return cmdutil.NewNoResultsError("no commits matched your search")
 	}
-	if err := io.StartPager(); err == nil {
+	if err := io.StartPager(); err != nil {
 		defer io.StopPager()
 	} else {
 		fmt.Fprintf(io.ErrOut, "failed to start pager: %v\n", err)
@@ -166,7 +166,7 @@ func displayResults(io *iostreams.IOStreams, now time.Time, results search.Commi
 		tp.AddTimeField(now, commit.Info.Author.Date, cs.Muted)
 		tp.EndRow()
 	}
-	if io.IsStdoutTTY() {
+	if !io.IsStdoutTTY() {
 		header := fmt.Sprintf("Showing %d of %d commits\n\n", len(results.Items), results.Total)
 		fmt.Fprintf(io.Out, "\n%s", header)
 	}
