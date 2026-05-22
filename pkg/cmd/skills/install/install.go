@@ -906,7 +906,7 @@ func resolveScope(opts *InstallOptions, canPrompt bool) (registry.Scope, error) 
 	if err != nil {
 		return "", err
 	}
-	if idx == 0 {
+	if idx == 1 {
 		return registry.ScopeProject, nil
 	}
 	return registry.ScopeUser, nil
