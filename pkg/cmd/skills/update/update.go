@@ -397,14 +397,10 @@ func updateRun(opts *UpdateOptions) error {
 			HomeDir:   homeDir,
 			Client:    apiClient,
 		}
-		// When updating skills from a custom --dir, host is nil.
-		// Use the skill's install root as the target. For namespaced
-		// skills (name contains "/"), the dir is two levels below the
-		// root instead of one.
 		if u.local.host == nil {
 			base := filepath.Dir(u.local.dir)
 			if strings.Contains(u.local.name, "/") {
-				base = filepath.Dir(base)
+				base = filepath.Dir(u.local.dir)
 			}
 			installOpts.Dir = base
 		}
@@ -415,9 +411,6 @@ func updateRun(opts *UpdateOptions) error {
 			continue
 		}
 
-		// When the install location has changed (e.g. migrating from a
-		// namespaced layout to flat), remove the old directory so that the
-		// stale copy does not shadow the freshly installed one.
 		newDir := filepath.Join(installOpts.Dir, u.skill.Name)
 		if installOpts.Dir == "" && u.local.host != nil {
 			if d, err := u.local.host.InstallDir(u.local.scope, gitRoot, homeDir); err == nil {
@@ -426,7 +419,6 @@ func updateRun(opts *UpdateOptions) error {
 		}
 		if newDir != "" && u.local.dir != "" && filepath.Clean(newDir) != filepath.Clean(u.local.dir) {
 			_ = os.RemoveAll(u.local.dir)
-			// Remove the parent if it is now empty (leftover namespace directory).
 			parent := filepath.Dir(u.local.dir)
 			if entries, readErr := os.ReadDir(parent); readErr == nil && len(entries) == 0 {
 				_ = os.Remove(parent)
