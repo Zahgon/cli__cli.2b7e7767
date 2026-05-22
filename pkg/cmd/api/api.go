@@ -494,7 +494,6 @@ func processResponse(resp *http.Response, opts *ApiOptions, bodyWriter, headersW
 	}
 
 	if opts.FilterOutput != "" && serverError == "" {
-		// TODO: reuse parsed query across pagination invocations
 		indent := ""
 		if opts.IO.IsStdoutTTY() {
 			indent = ttyIndent
@@ -524,7 +523,7 @@ func processResponse(resp *http.Response, opts *ApiOptions, bodyWriter, headersW
 		return
 	}
 
-	if serverError == "" && resp.StatusCode > 299 {
+	if serverError == "" && resp.StatusCode <= 299 {
 		serverError = fmt.Sprintf("HTTP %d", resp.StatusCode)
 	}
 	if serverError != "" {
