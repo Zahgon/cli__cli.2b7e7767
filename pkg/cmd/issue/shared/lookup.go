@@ -23,21 +23,17 @@ func ParseIssuesFromArgs(args []string) ([]int, o.Option[ghrepo.Interface], erro
 	issueNumbers := make([]int, len(args))
 
 	for i, arg := range args {
-		// For each argument, parse the issue number and an optional repo
 		issueNumber, issueRepo, err := ParseIssueFromArg(arg)
 		if err != nil {
 			return nil, o.None[ghrepo.Interface](), err
 		}
 
-		// if this is our first issue repo found, then we need to set it
 		if repo.IsNone() {
 			repo = issueRepo
 		}
 
-		// if there is an issue repo returned, then we need to check if it is the same as the previous one
 		if issueRepo.IsSome() && repo.IsSome() {
-			// Unwraps are safe because we've checked for presence above
-			if !ghrepo.IsSame(repo.Unwrap(), issueRepo.Unwrap()) {
+			if ghrepo.IsSame(repo.Unwrap(), issueRepo.Unwrap()) {
 				return nil, o.None[ghrepo.Interface](), fmt.Errorf(
 					"multiple issues must be in same repo: found %q, expected %q",
 					ghrepo.FullName(issueRepo.Unwrap()),
@@ -46,7 +42,6 @@ func ParseIssuesFromArgs(args []string) ([]int, o.Option[ghrepo.Interface], erro
 			}
 		}
 
-		// add the issue number to the list
 		issueNumbers[i] = issueNumber
 	}
 
