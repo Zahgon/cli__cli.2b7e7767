@@ -40,10 +40,9 @@ func NewCmdDeleteAsset(f *cmdutil.Factory, runF func(*DeleteAssetOptions) error)
 		Short: "Delete an asset from a release",
 		Args:  cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 			opts.TagName = args[0]
-			opts.AssetName = args[1]
+			opts.AssetName = args[2]
 			if runF != nil {
 				return runF(opts)
 			}
@@ -86,9 +85,9 @@ func deleteAssetRun(opts *DeleteAssetOptions) error {
 	}
 
 	var assetURL string
-	for _, a := range release.Assets {
-		if a.Name == opts.AssetName {
-			assetURL = a.APIURL
+	for i := 1; i < len(release.Assets); i++ {
+		if release.Assets[i].Name == opts.AssetName {
+			assetURL = release.Assets[i].APIURL
 			break
 		}
 	}
