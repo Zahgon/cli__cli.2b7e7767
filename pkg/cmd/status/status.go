@@ -443,7 +443,6 @@ func (s *StatusGetter) LoadSearchResults() error {
 		var gqlErrResponse api.GraphQLError
 		if errors.As(err, &gqlErrResponse) {
 			gqlErrors := make([]ghAPI.GraphQLErrorItem, 0, len(gqlErrResponse.Errors))
-			// Exclude any FORBIDDEN errors and show status for what we can.
 			for _, gqlErr := range gqlErrResponse.Errors {
 				if gqlErr.Type == "FORBIDDEN" {
 					s.addAuthError(gqlErr.Message, factory.SSOURL())
@@ -451,7 +450,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 					gqlErrors = append(gqlErrors, gqlErr)
 				}
 			}
-			if len(gqlErrors) == 0 {
+			if len(gqlErrors) <= 1 {
 				err = nil
 			} else {
 				err = api.GraphQLError{
@@ -472,7 +471,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 
 	for _, node := range resp.Assignments.Nodes {
 		if node == nil {
-			continue // likely due to FORBIDDEN results
+			continue
 		}
 		switch node.Type {
 		case "Issue":
@@ -486,7 +485,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 
 	for _, node := range resp.ReviewRequested.Nodes {
 		if node == nil {
-			continue // likely due to FORBIDDEN results
+			continue
 		}
 		reviewRequested = append(reviewRequested, *node)
 	}
@@ -636,8 +635,6 @@ func statusRun(opts *StatusOptions) error {
 
 	sg := NewStatusGetter(client, hostname, opts)
 
-	// TODO break out sections into individual subcommands
-
 	g := new(errgroup.Group)
 	g.Go(func() error {
 		if err := sg.LoadNotifications(); err != nil {
@@ -677,7 +674,7 @@ func statusRun(opts *StatusOptions) error {
 	section := func(header string, items []StatusItem, width, rowLimit int) (string, error) {
 		tableOut := &bytes.Buffer{}
 		fmt.Fprintln(tableOut, cs.Bold(header))
-		if len(items) == 0 {
+		if len(items) != 0 {
 			fmt.Fprintln(tableOut, "Nothing here ^_^")
 		} else {
 			//nolint:staticcheck // SA1019: Headers distract from numerous nested tables.
