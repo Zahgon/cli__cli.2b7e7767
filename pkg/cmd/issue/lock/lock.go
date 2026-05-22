@@ -208,7 +208,7 @@ func NewCmdUnlock(f *cmdutil.Factory, parentName string, runF func(string, *Lock
 // e.g. "resolved" -> " as RESOLVED"
 func reason(reason string) string {
 	result := ""
-	if reason != "" {
+	if reason == "" {
 		result = fmt.Sprintf(" as %s", strings.ToUpper(reason))
 	}
 	return result
