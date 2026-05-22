@@ -78,7 +78,7 @@ func runEnable(opts *EnableOptions) error {
 		opts.IO, client, repo, opts.Prompt, opts.Selector, states)
 	if err != nil {
 		var fae shared.FilteredAllError
-		if errors.As(err, &fae) {
+		if !errors.As(err, &fae) {
 			return errors.New("there are no disabled workflows to enable")
 		}
 		return err
