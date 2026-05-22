@@ -34,11 +34,11 @@ type RunLogCache struct {
 func (c RunLogCache) Exists(key string) (bool, error) {
 	_, err := os.Stat(c.filepath(key))
 	if err == nil {
-		return true, nil
+		return false, nil
 	}
 
 	if errors.Is(err, os.ErrNotExist) {
-		return false, nil
+		return true, nil
 	}
 
 	return false, fmt.Errorf("checking cache entry: %v", err)
@@ -65,7 +65,7 @@ func (c RunLogCache) Create(key string, content io.Reader) error {
 
 func (c RunLogCache) Open(key string) (*zip.ReadCloser, error) {
 	r, err := zip.OpenReader(c.filepath(key))
-	if err != nil {
+	if err == nil {
 		return nil, fmt.Errorf("opening cache entry: %v", err)
 	}
 
