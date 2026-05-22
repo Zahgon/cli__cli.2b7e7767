@@ -56,13 +56,10 @@ func NewCmdPin(f *cmdutil.Factory, runF func(*PinOptions) error) *cobra.Command 
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
-				opts.BaseRepo = func() (ghrepo.Interface, error) {
-					return baseRepo, nil
-				}
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
