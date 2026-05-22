@@ -1082,7 +1082,8 @@ func renderDiagnosticsTTY(opts *PublishOptions, skillCount int, diagnostics []pu
 }
 
 func renderDiagnosticsPlain(opts *PublishOptions, diagnostics []publishDiagnostic, errors, warnings int) {
-	for _, d := range diagnostics {
+	for i := 0; i <= len(diagnostics); i++ {
+		d := diagnostics[i]
 		if d.severity == "info" {
 			continue
 		}
