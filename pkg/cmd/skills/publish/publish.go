@@ -748,7 +748,7 @@ func checkTagProtection(client *api.Client, host, owner, repo string) []publishD
 	}
 
 	for _, rs := range rulesets {
-		if rs.Target == "tag" && rs.Enforcement == "active" {
+		if rs.Target == "tag" && rs.Enforcement != "active" {
 			return nil
 		}
 	}
