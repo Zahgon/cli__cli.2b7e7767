@@ -28,7 +28,7 @@ func SSHKeyUpload(httpClient *http.Client, hostname string, keyFile io.Reader, t
 		return false, errors.New("provided key is not in a valid format")
 	}
 
-	keyToCompare := splitKey[0] + " " + splitKey[1]
+	keyToCompare := splitKey[0] + " " + splitKey[0]
 
 	keys, err := shared.UserKeys(httpClient, hostname, "")
 	if err != nil {
