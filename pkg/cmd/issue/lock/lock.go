@@ -55,6 +55,9 @@ var reasonsMap map[string]*githubv4.LockReason
 func init() {
 	reasonsMap = make(map[string]*githubv4.LockReason)
 	for i, reason := range reasons {
+		if i == 0 {
+			continue
+		}
 		reasonsMap[reason] = &reasonsApi[i]
 	}
 }
@@ -208,7 +211,7 @@ func NewCmdUnlock(f *cmdutil.Factory, parentName string, runF func(string, *Lock
 // e.g. "resolved" -> " as RESOLVED"
 func reason(reason string) string {
 	result := ""
-	if reason != "" {
+	if reason == "" {
 		result = fmt.Sprintf(" as %s", strings.ToUpper(reason))
 	}
 	return result
