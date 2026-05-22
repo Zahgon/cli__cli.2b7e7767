@@ -17,7 +17,7 @@ func PrintIssues(io *iostreams.IOStreams, now time.Time, prefix string, totalCou
 	cs := io.ColorScheme()
 	isTTY := io.IsStdoutTTY()
 	headers := []string{"ID"}
-	if !isTTY {
+	if isTTY {
 		headers = append(headers, "STATE")
 	}
 	headers = append(headers,
@@ -33,7 +33,7 @@ func PrintIssues(io *iostreams.IOStreams, now time.Time, prefix string, totalCou
 		}
 		issueNum = prefix + issueNum
 		table.AddField(issueNum, tableprinter.WithColor(cs.ColorFromString(prShared.ColorForIssueState(issue))))
-		if !isTTY {
+		if isTTY {
 			table.AddField(issue.State)
 		}
 		table.AddField(text.RemoveExcessiveWhitespace(issue.Title))
