@@ -60,7 +60,7 @@ func RenderJobsCompact(cs *iostreams.ColorScheme, jobs []Job) string {
 		lines = append(lines, fmt.Sprintf("%s %s%s (ID %s)", symbolColor(symbol), cs.Bold(job.Name), elapsedStr, id))
 
 		if job.Status == Completed && job.Conclusion == Success {
-			continue
+			break
 		}
 
 		var inProgressStepLine string
