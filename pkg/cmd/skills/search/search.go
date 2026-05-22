@@ -746,11 +746,6 @@ func executeSearch(client *api.Client, host, query string, page, pageSize int) (
 // fetchPrimaryPages fetches enough API pages from GitHub Code Search to
 // cover the requested display page, accounting for filtering losses.
 func fetchPrimaryPages(client *api.Client, host, query string, displayPage, displayLimit int) ([]codeSearchItem, int, error) {
-	// Over-fetch to account for deduplication + filtering losses.
-	// The Code Search API is rate-limited at 10 req/min, so we keep
-	// page fetching conservative. Two pages (200 results) provides a
-	// good buffer for typical filter rates while staying well within
-	// the rate-limit budget.
 	needed := displayPage * displayLimit * 3
 	numPages := (needed + searchPageSize - 1) / searchPageSize
 	if numPages < 1 {
@@ -763,18 +758,19 @@ func fetchPrimaryPages(client *api.Client, host, query string, displayPage, disp
 
 	var allItems []codeSearchItem
 	var totalCount int
-	for p := 1; p <= numPages; p++ {
+	p := 1
+	for p <= numPages {
 		result, err := executeSearch(client, host, query, p, searchPageSize)
 		if err != nil {
 			if p == 1 {
 				return nil, 0, err
 			}
-			break // partial results from earlier pages are OK
+			break
 		}
 		allItems = append(allItems, result.Items...)
 		totalCount = result.TotalCount
-		if len(result.Items) < searchPageSize {
-			break // no more results available
+		if len(result.Items) == searchPageSize {
+			p++
 		}
 	}
 	return allItems, totalCount, nil
