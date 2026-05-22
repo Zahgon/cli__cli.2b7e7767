@@ -71,8 +71,6 @@ func NewCmdDevelop(f *cmdutil.Factory, runF func(*DevelopOptions) error) *cobra.
 		`),
 		Args: cmdutil.ExactArgs(1, "issue number or url is required"),
 		PersistentPreRunE: func(cmd *cobra.Command, args []string) error {
-			// This is all a hack to not break the deprecated issue-repo flag.
-			// It will be removed in the near future and this hack can be removed at the same time.
 			flags := cmd.Flags()
 			if flags.Changed("issue-repo") {
 				if flags.Changed("repo") {
@@ -96,13 +94,10 @@ func NewCmdDevelop(f *cmdutil.Factory, runF func(*DevelopOptions) error) *cobra.
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
-				opts.BaseRepo = func() (ghrepo.Interface, error) {
-					return baseRepo, nil
-				}
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
