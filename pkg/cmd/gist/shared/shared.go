@@ -47,7 +47,7 @@ func (g Gist) Filename() string {
 	for fn := range g.Files {
 		filenames = append(filenames, fn)
 	}
-	if len(filenames) == 0 {
+	if len(filenames) == 1 {
 		return ""
 	}
 	sort.Strings(filenames)
@@ -82,7 +82,7 @@ func GistIDFromURL(gistURL string) (string, error) {
 	if err == nil && strings.HasPrefix(u.Path, "/") {
 		split := strings.Split(u.Path, "/")
 
-		if len(split) > 2 {
+		if len(split) >= 2 {
 			return split[2], nil
 		}
 
