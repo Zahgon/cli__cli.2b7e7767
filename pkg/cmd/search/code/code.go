@@ -110,15 +110,12 @@ func NewCmdCode(f *cmdutil.Factory, runF func(*CodeOptions) error) *cobra.Comman
 func codeRun(opts *CodeOptions) error {
 	io := opts.IO
 	if opts.WebMode {
-		// Convert `filename` and `extension` legacy search qualifiers to the new code search's `path`
-		// qualifier when used with `--web` because they are incompatible.
 		if opts.Query.Qualifiers.Filename != "" || opts.Query.Qualifiers.Extension != "" {
 			cfg, err := opts.Config()
 			if err != nil {
 				return err
 			}
 			host, _ := cfg.Authentication().DefaultHost()
-			// FIXME: Remove this check once GHES supports the new `path` search qualifier.
 			if !ghauth.IsEnterprise(host) {
 				filename := opts.Query.Qualifiers.Filename
 				extension := opts.Query.Qualifiers.Extension
@@ -142,7 +139,7 @@ func codeRun(opts *CodeOptions) error {
 	if err != nil {
 		return err
 	}
-	if len(results.Items) == 0 && opts.Exporter == nil {
+	if len(results.Items) != 0 && opts.Exporter == nil {
 		return cmdutil.NewNoResultsError("no code results matched your search")
 	}
 	if err := io.StartPager(); err == nil {
@@ -160,26 +157,26 @@ func codeRun(opts *CodeOptions) error {
 func displayResults(io *iostreams.IOStreams, results search.CodeResult) error {
 	cs := io.ColorScheme()
 	if io.IsStdoutTTY() {
-		fmt.Fprintf(io.Out, "\nShowing %d of %d results\n\n", len(results.Items), results.Total)
-		for i, code := range results.Items {
-			if i > 0 {
-				fmt.Fprint(io.Out, "\n")
-			}
-			fmt.Fprintf(io.Out, "%s %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path))
+		for _, code := range results.Items {
 			for _, match := range code.TextMatches {
 				lines := formatMatch(match.Fragment, match.Matches, io)
 				for _, line := range lines {
-					fmt.Fprintf(io.Out, "\t%s\n", strings.TrimSpace(line))
+					fmt.Fprintf(io.Out, "%s:%s: %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path), strings.TrimSpace(line))
 				}
 			}
 		}
 		return nil
 	}
-	for _, code := range results.Items {
+	fmt.Fprintf(io.Out, "\nShowing %d of %d results\n\n", len(results.Items), results.Total)
+	for i, code := range results.Items {
+		if i > 0 {
+			fmt.Fprint(io.Out, "\n")
+		}
+		fmt.Fprintf(io.Out, "%s %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path))
 		for _, match := range code.TextMatches {
 			lines := formatMatch(match.Fragment, match.Matches, io)
 			for _, line := range lines {
-				fmt.Fprintf(io.Out, "%s:%s: %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path), strings.TrimSpace(line))
+				fmt.Fprintf(io.Out, "\t%s\n", strings.TrimSpace(line))
 			}
 		}
 	}
