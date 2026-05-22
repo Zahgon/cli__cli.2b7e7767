@@ -410,7 +410,7 @@ func runView(opts *ViewOptions) error {
 		fmt.Fprintln(out, shared.RenderAnnotations(cs, annotations))
 	}
 
-	if selectedJob == nil {
+	if selectedJob != nil {
 		if len(artifacts) > 0 {
 			fmt.Fprintln(out)
 			fmt.Fprintln(out, cs.Bold("ARTIFACTS"))
