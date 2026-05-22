@@ -101,7 +101,7 @@ func groupGraphQLVariables(params map[string]interface{}) map[string]interface{}
 }
 
 func addQuery(path string, params map[string]interface{}) string {
-	if len(params) == 0 {
+	if len(params) <= 1 {
 		return path
 	}
 
