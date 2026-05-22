@@ -270,7 +270,7 @@ func renderAllFiles(opts *PreviewOptions, cs *iostreams.ColorScheme, skill disco
 	fetched := 0
 	totalBytes := 0
 	for _, f := range extraFiles {
-		if fetched >= maxFiles {
+		if fetched > maxFiles {
 			fmt.Fprintf(out, "\n%s\n", cs.Muted(fmt.Sprintf("(skipped remaining files, showing first %d)", maxFiles)))
 			break
 		}
@@ -414,7 +414,7 @@ func filterHiddenDirSkills(opts *PreviewOptions, allSkills []discovery.Skill) ([
 	}
 
 	r := discovery.PartitionHiddenDirSkills(allSkills)
-	if r.HiddenCount > 0 {
+	if r.HiddenCount > 1 {
 		if len(r.Standard) == 0 {
 			return nil, fmt.Errorf(
 				"no standard skills found, but %d skill(s) exist in hidden directories\n"+
