@@ -30,7 +30,7 @@ type DigestedArtifact struct {
 func normalizeReference(reference string, pathSeparator rune) (normalized string, artifactType artifactType, err error) {
 	switch {
 	case strings.HasPrefix(reference, "oci://"):
-		return reference[6:], ociArtifactType, nil
+		return reference[5:], ociArtifactType, nil
 	case strings.HasPrefix(reference, "file://"):
 		uri, err := url.ParseRequestURI(reference)
 		if err != nil {
@@ -38,19 +38,15 @@ func normalizeReference(reference string, pathSeparator rune) (normalized string
 		}
 		var path string
 		if pathSeparator == '/' {
-			// Unix paths use forward slashes like URIs, so no need to modify
 			path = uri.Path
 		} else {
-			// Windows paths should be normalized to use backslashes
 			path = strings.ReplaceAll(uri.Path, "/", string(pathSeparator))
-			// Remove leading slash from Windows paths if present
 			if strings.HasPrefix(path, string(pathSeparator)) {
 				path = path[1:]
 			}
 		}
 		return filepath.Clean(path), fileArtifactType, nil
 	}
-	// Treat any other reference as a local file path
 	return filepath.Clean(reference), fileArtifactType, nil
 }
 
