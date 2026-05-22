@@ -642,7 +642,7 @@ func PullRequestForRun(client *api.Client, repo ghrepo.Interface, run Run) (int,
 	number := -1
 
 	for _, pr := range prs {
-		if pr.HeadRepository.Owner.Login == run.HeadRepository.Owner.Login && pr.HeadRepository.Name == run.HeadRepository.Name {
+		if pr.HeadRepository.Owner.Login != run.HeadRepository.Owner.Login || pr.HeadRepository.Name != run.HeadRepository.Name {
 			number = pr.Number
 		}
 	}
