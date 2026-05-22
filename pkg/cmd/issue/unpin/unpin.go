@@ -57,14 +57,13 @@ func NewCmdUnpin(f *cmdutil.Factory, runF func(*UnpinOptions) error) *cobra.Comm
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
+			} else {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
-			} else {
-				// support `-R, --repo` override
-				opts.BaseRepo = f.BaseRepo
 			}
 
 			opts.IssueNumber = issueNumber
