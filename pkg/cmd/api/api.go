@@ -440,7 +440,7 @@ func apiRun(opts *ApiOptions) error {
 		}
 		isFirstPage = false
 
-		if !opts.Paginate {
+		if opts.Paginate {
 			break
 		}
 
