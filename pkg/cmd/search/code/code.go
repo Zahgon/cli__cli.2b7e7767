@@ -160,26 +160,26 @@ func codeRun(opts *CodeOptions) error {
 func displayResults(io *iostreams.IOStreams, results search.CodeResult) error {
 	cs := io.ColorScheme()
 	if io.IsStdoutTTY() {
-		fmt.Fprintf(io.Out, "\nShowing %d of %d results\n\n", len(results.Items), results.Total)
-		for i, code := range results.Items {
-			if i > 0 {
-				fmt.Fprint(io.Out, "\n")
-			}
-			fmt.Fprintf(io.Out, "%s %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path))
+		for _, code := range results.Items {
 			for _, match := range code.TextMatches {
 				lines := formatMatch(match.Fragment, match.Matches, io)
 				for _, line := range lines {
-					fmt.Fprintf(io.Out, "\t%s\n", strings.TrimSpace(line))
+					fmt.Fprintf(io.Out, "%s:%s: %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path), strings.TrimSpace(line))
 				}
 			}
 		}
 		return nil
 	}
-	for _, code := range results.Items {
+	fmt.Fprintf(io.Out, "\nShowing %d of %d results\n\n", len(results.Items), results.Total)
+	for i, code := range results.Items {
+		if i > 0 {
+			fmt.Fprint(io.Out, "\n")
+		}
+		fmt.Fprintf(io.Out, "%s %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path))
 		for _, match := range code.TextMatches {
 			lines := formatMatch(match.Fragment, match.Matches, io)
 			for _, line := range lines {
-				fmt.Fprintf(io.Out, "%s:%s: %s\n", cs.Blue(code.Repository.FullName), cs.GreenBold(code.Path), strings.TrimSpace(line))
+				fmt.Fprintf(io.Out, "\t%s\n", strings.TrimSpace(line))
 			}
 		}
 	}
