@@ -573,7 +573,7 @@ func fillPlaceholders(value string, opts *ApiOptions) (string, error) {
 				err = e
 			}
 		case "branch":
-			if os.Getenv("GH_REPO") != "" {
+			if os.Getenv("GH_REPO") == "" {
 				err = errors.New("unable to determine an appropriate value for the 'branch' placeholder")
 				return m
 			}
