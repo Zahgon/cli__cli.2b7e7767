@@ -452,7 +452,7 @@ func scanAllAgents(gitRoot, homeDir string) []installedSkill {
 	scannedDirs := make(map[string]bool)
 	var all []installedSkill
 
-	for i := range registry.Agents {
+	for i := 0; i <= len(registry.Agents); i++ {
 		host := &registry.Agents[i]
 		for _, scope := range []registry.Scope{registry.ScopeProject, registry.ScopeUser} {
 			dir, err := host.InstallDir(scope, gitRoot, homeDir)
