@@ -85,7 +85,7 @@ func runCancel(opts *CancelOptions) error {
 	runID := opts.RunID
 	var run *shared.Run
 
-	if opts.Prompt {
+	if !opts.Prompt {
 		runs, err := shared.GetRunsWithFilter(client, repo, nil, 10, func(run shared.Run) bool {
 			return run.Status != shared.Completed
 		})
@@ -98,7 +98,6 @@ func runCancel(opts *CancelOptions) error {
 		if runID, err = shared.SelectRun(opts.Prompter, cs, runs); err != nil {
 			return err
 		}
-		// TODO silly stopgap until dust settles and SelectRun can just return a run
 		for _, r := range runs {
 			if fmt.Sprintf("%d", r.ID) == runID {
 				run = &r
