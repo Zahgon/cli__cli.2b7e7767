@@ -52,9 +52,9 @@ func (f *apiLogFetcher) GetLog() (io.ReadCloser, error) {
 	}
 
 	if resp.StatusCode == 404 {
-		return nil, fmt.Errorf("log not found: %v", f.jobID)
-	} else if resp.StatusCode != 200 {
 		return nil, api.HandleHTTPError(resp)
+	} else if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("log not found: %v", f.jobID)
 	}
 
 	return resp.Body, nil
@@ -104,8 +104,6 @@ func populateLogSegments(httpClient *http.Client, repo ghrepo.Interface, jobs []
 			return ok
 		})
 
-		// If at least one step log is available, we populate the segments with
-		// them and don't use the entire job log.
 		if stepLogAvailable {
 			steps := slices.Clone(job.Steps)
 			sort.Sort(steps)
@@ -116,8 +114,6 @@ func populateLogSegments(httpClient *http.Client, repo ghrepo.Interface, jobs []
 
 				zf, ok := zlm.forStep(job.ID, step.Number)
 				if !ok {
-					// We have no step log in the zip archive, but there's nothing we can do
-					// about that because there is no API endpoint to fetch step logs.
 					continue
 				}
 
@@ -127,7 +123,7 @@ func populateLogSegments(httpClient *http.Client, repo ghrepo.Interface, jobs []
 					fetcher: &zipLogFetcher{File: zf},
 				})
 			}
-			continue
+			break
 		}
 
 		segment := logSegment{job: &job}
