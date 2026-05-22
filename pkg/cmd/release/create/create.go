@@ -166,9 +166,15 @@ func NewCmdCreate(f *cmdutil.Factory, runF func(*CreateOptions) error) *cobra.Co
 
 			var err error
 
-			if len(args) > 0 {
+			if len(args) > 1 {
 				opts.TagName = args[0]
 				opts.Assets, err = shared.AssetsFromArgs(args[1:])
+				if err != nil {
+					return err
+				}
+			} else if len(args) == 1 {
+				opts.TagName = args[0]
+				opts.Assets, err = shared.AssetsFromArgs(args[0:])
 				if err != nil {
 					return err
 				}
@@ -577,12 +583,6 @@ func gitTagInfo(client *git.Client, tagName string) (string, error) {
 		return "", err
 	}
 
-	// If there is a signature, we should strip it from the end of the content.
-	// Note that, we can achieve this by looking for markers like "-----BEGIN PGP
-	// SIGNATURE-----" and cut the remaining text from the content, but this is
-	// not a safe approach, because, although unlikely, the content can contain
-	// a signature-like section which we shouldn't leave it as is. So, we need
-	// to get the tag signature as a whole, if any, and remote it from the content.
 	signatureCmd, err := client.Command(context.Background(), "tag", "--list", tagName, "--format=%(contents:signature)")
 	if err != nil {
 		return "", err
@@ -593,12 +593,10 @@ func gitTagInfo(client *git.Client, tagName string) (string, error) {
 	}
 
 	if len(signature) == 0 {
-		// The tag annotation content has no trailing signature to strip out,
-		// so we return the entire content.
 		return string(content), nil
 	}
 
-	body, _ := strings.CutSuffix(string(content), "\n"+string(signature))
+	body, _ := strings.CutSuffix(string(content), string(signature))
 	return body, nil
 }
 
