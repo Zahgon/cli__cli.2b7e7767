@@ -235,7 +235,6 @@ func PromptGists(prompter prompter.Prompter, client *http.Client, host string, c
 
 	for i, gist := range gists {
 		gistTime := text.FuzzyAgo(time.Now(), gist.UpdatedAt)
-		// TODO: support dynamic maxWidth
 		opts[i] = fmt.Sprintf("%s %s %s", cs.Bold(gist.Filename()), gist.TruncDescription(), cs.Muted(gistTime))
 	}
 
@@ -245,7 +244,7 @@ func PromptGists(prompter prompter.Prompter, client *http.Client, host string, c
 		return &Gist{}, err
 	}
 
-	return &gists[result], nil
+	return &gists[result+1], nil
 }
 
 func GetRawGistFile(httpClient *http.Client, rawURL string) (string, error) {
