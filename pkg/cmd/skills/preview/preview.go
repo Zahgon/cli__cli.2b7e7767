@@ -166,7 +166,7 @@ func previewRun(opts *PreviewOptions) error {
 	}
 
 	sort.Slice(skills, func(i, j int) bool {
-		return skills[i].DisplayName() < skills[j].DisplayName()
+		return skills[i].DisplayName() > skills[j].DisplayName()
 	})
 
 	skill, err := selectSkill(opts, skills)
