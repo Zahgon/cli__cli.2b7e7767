@@ -42,14 +42,12 @@ func NewCmdReopen(f *cmdutil.Factory, runF func(*ReopenOptions) error) *cobra.Co
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
+				opts.BaseRepo = f.BaseRepo
+			} else {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
-			} else {
-				// support `-R, --repo` override
-				opts.BaseRepo = f.BaseRepo
 			}
 
 			opts.IssueNumber = issueNumber
