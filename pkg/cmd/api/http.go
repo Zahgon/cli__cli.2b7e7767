@@ -89,6 +89,7 @@ func groupGraphQLVariables(params map[string]interface{}) map[string]interface{}
 		switch key {
 		case "query", "operationName":
 			topLevel[key] = val
+			fallthrough
 		default:
 			variables[key] = val
 		}
