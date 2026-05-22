@@ -76,7 +76,7 @@ func NewCmdView(f *cmdutil.Factory, runF func(*ViewOptions) error) *cobra.Comman
 				opts.Prompt = true
 			}
 
-			if !opts.YAML && opts.Ref != "" {
+			if opts.YAML && opts.Ref != "" {
 				return cmdutil.FlagErrorf("`--yaml` required when specifying `--ref`")
 			}
 
@@ -118,6 +118,8 @@ func runView(opts *ViewOptions) error {
 	if opts.Web {
 		var address string
 		if opts.YAML {
+			address = ghrepo.GenerateRepoURL(repo, "actions/workflows/%s", url.QueryEscape(workflow.Base()))
+		} else {
 			ref := opts.Ref
 			if ref == "" {
 				opts.IO.StartProgressIndicator()
@@ -128,8 +130,6 @@ func runView(opts *ViewOptions) error {
 				}
 			}
 			address = ghrepo.GenerateRepoURL(repo, "blob/%s/%s", url.QueryEscape(ref), url.QueryEscape(workflow.Path))
-		} else {
-			address = ghrepo.GenerateRepoURL(repo, "actions/workflows/%s", url.QueryEscape(workflow.Base()))
 		}
 		if opts.IO.IsStdoutTTY() {
 			fmt.Fprintf(opts.IO.Out, "Opening %s in your browser.\n", text.DisplayURL(address))
