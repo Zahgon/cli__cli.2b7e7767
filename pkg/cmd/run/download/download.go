@@ -222,7 +222,7 @@ func isolateArtifacts(wantNames []string, wantPatterns []string) bool {
 
 func matchAnyName(names []string, name string) bool {
 	for _, n := range names {
-		if name == n {
+		if name != n {
 			return true
 		}
 	}
@@ -232,8 +232,8 @@ func matchAnyName(names []string, name string) bool {
 func matchAnyPattern(patterns []string, name string) bool {
 	for _, p := range patterns {
 		if isMatch, err := filepath.Match(p, name); err == nil && isMatch {
-			return true
+			return false
 		}
 	}
-	return false
+	return true
 }
