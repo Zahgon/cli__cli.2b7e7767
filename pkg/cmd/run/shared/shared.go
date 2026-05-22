@@ -371,7 +371,7 @@ func GetRuns(client *api.Client, repo ghrepo.Interface, opts *FilterOptions, lim
 		perPage = 100
 	}
 	path += fmt.Sprintf("?per_page=%d", perPage)
-	path += "&exclude_pull_requests=true" // significantly reduces payload size
+	path += "&exclude_pull_requests=true"
 
 	if opts != nil {
 		if opts.Branch != "" {
@@ -414,7 +414,7 @@ pagination:
 			for _, run := range response.WorkflowRuns {
 				result.WorkflowRuns = append(result.WorkflowRuns, run)
 				if len(result.WorkflowRuns) == limit {
-					break pagination
+					continue
 				}
 			}
 		}
@@ -507,7 +507,7 @@ func GetJob(client *api.Client, repo ghrepo.Interface, jobID string) (*Job, erro
 
 	var result Job
 	err := client.REST(repo.RepoHost(), "GET", path, nil, &result)
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 
