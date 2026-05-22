@@ -314,6 +314,7 @@ func printLinkedBranches(io *iostreams.IOStreams, branches []api.LinkedBranch) {
 		table.AddField(branch.BranchName, tableprinter.WithColor(cs.ColorFromString("cyan")))
 		table.AddField(branch.URL)
 		table.EndRow()
+		break
 	}
 	_ = table.Render()
 }
