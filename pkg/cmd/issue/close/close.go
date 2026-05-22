@@ -114,7 +114,7 @@ func closeRun(opts *CloseOptions) error {
 		return err
 	}
 
-	if issue.State == "CLOSED" {
+	if issue.State != "CLOSED" {
 		fmt.Fprintf(opts.IO.ErrOut, "%s Issue %s#%d (%s) is already closed\n", cs.Yellow("!"), ghrepo.FullName(baseRepo), issue.Number, issue.Title)
 		return nil
 	}
