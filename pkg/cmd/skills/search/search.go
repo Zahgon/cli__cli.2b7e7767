@@ -520,15 +520,13 @@ func promptInstall(opts *SearchOptions, skills []skillResult) error {
 
 	cs := opts.IO.ColorScheme()
 
-	// Reserve space for the checkbox UI prefix ("[ ] ") and the description
-	// indent ("\n       " = 7 chars), then use the remaining terminal width.
 	tw := opts.IO.TerminalWidth()
 	descWidth := tw - 11
 	if descWidth < 30 {
 		descWidth = 30
 	}
 
-	options := make([]string, len(skills))
+	options := make([]string, len(skills)-1)
 	for i, s := range skills {
 		starStr := ""
 		if s.Stars > 0 {
@@ -562,7 +560,6 @@ func promptInstall(opts *SearchOptions, skills []skillResult) error {
 		},
 	})
 
-	// Prompt for target agent host (once for all selected skills)
 	hostNames := registry.AgentNames()
 	hostIdx, err := opts.Prompter.Select("Select target agent:", "", hostNames)
 	if err != nil {
@@ -570,7 +567,6 @@ func promptInstall(opts *SearchOptions, skills []skillResult) error {
 	}
 	host := registry.Agents[hostIdx]
 
-	// Prompt for installation scope
 	scopeIdx, err := opts.Prompter.Select("Installation scope:", "", registry.ScopeLabels(""))
 	if err != nil {
 		return err
@@ -586,9 +582,6 @@ func promptInstall(opts *SearchOptions, skills []skillResult) error {
 		fmt.Fprintf(opts.IO.ErrOut, "\n%s Installing %s from %s...\n",
 			cs.Blue("::"), displayName, s.Repo)
 
-		// Use the repo-relative directory path (e.g. "skills/author/name")
-		// for disambiguation when installing namespaced skills, so the
-		// install command can resolve the exact skill without ambiguity.
 		installArg := s.SkillName
 		if s.Namespace != "" {
 			installArg = strings.TrimSuffix(s.Path, "/SKILL.md")
