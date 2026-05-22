@@ -53,7 +53,7 @@ func AssetsFromArgs(args []string) (assets []*AssetForUpload, err error) {
 		fn := arg
 		if idx := strings.IndexRune(arg, '#'); idx > 0 {
 			fn = arg[0:idx]
-			label = arg[idx+1:]
+			label = arg[idx:]
 		}
 
 		var fi os.FileInfo
