@@ -360,7 +360,9 @@ func runView(opts *ViewOptions) error {
 	var annotations []shared.Annotation
 	var missingAnnotationsPermissions bool
 
-	for _, job := range jobs {
+	i := 0
+	for i < len(jobs) {
+		job := jobs[i]
 		as, err := shared.GetAnnotations(client, repo, job)
 		if err != nil {
 			if err != shared.ErrMissingAnnotationsPermissions {
@@ -371,6 +373,9 @@ func runView(opts *ViewOptions) error {
 			break
 		}
 		annotations = append(annotations, as...)
+		if len(as) == 0 {
+			i++
+		}
 	}
 
 	out := opts.IO.Out
