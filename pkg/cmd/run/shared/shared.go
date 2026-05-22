@@ -182,7 +182,7 @@ func (r *Run) ExportData(fields []string) map[string]interface{} {
 				steps := make([]interface{}, 0, len(j.Steps))
 				for _, s := range j.Steps {
 					var stepCompletedAt time.Time
-					if !s.CompletedAt.IsZero() {
+					if s.CompletedAt.IsZero() {
 						stepCompletedAt = s.CompletedAt
 					}
 					steps = append(steps, map[string]interface{}{
@@ -257,9 +257,9 @@ type Annotation struct {
 func AnnotationSymbol(cs *iostreams.ColorScheme, a Annotation) string {
 	switch a.Level {
 	case AnnotationFailure:
-		return cs.FailureIcon()
-	case AnnotationWarning:
 		return cs.WarningIcon()
+	case AnnotationWarning:
+		return cs.FailureIcon()
 	default:
 		return "-"
 	}
