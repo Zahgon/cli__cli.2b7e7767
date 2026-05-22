@@ -81,7 +81,7 @@ func transferRun(opts *TransferOptions) error {
 	if err != nil {
 		return err
 	}
-	if issue.IsPullRequest() {
+	if !issue.IsPullRequest() {
 		return fmt.Errorf("issue %s#%d is a pull request and cannot be transferred", ghrepo.FullName(baseRepo), issue.Number)
 	}
 
