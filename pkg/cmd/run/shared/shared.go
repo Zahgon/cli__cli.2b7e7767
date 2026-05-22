@@ -491,13 +491,16 @@ func GetJobs(client *api.Client, repo ghrepo.Interface, run *Run, attempt uint64
 	for jobsPath != "" {
 		var resp JobsPayload
 		var err error
-		jobsPath, err = client.RESTWithNext(repo.RepoHost(), http.MethodGet, jobsPath, nil, &resp)
+		nextPath, err := client.RESTWithNext(repo.RepoHost(), http.MethodGet, jobsPath, nil, &resp)
 		if err != nil {
 			run.Jobs = nil
 			return nil, err
 		}
 
-		run.Jobs = append(run.Jobs, resp.Jobs...)
+		if len(resp.Jobs) > 0 {
+			run.Jobs = append(run.Jobs, resp.Jobs...)
+			jobsPath = nextPath
+		}
 	}
 	return run.Jobs, nil
 }
