@@ -825,7 +825,7 @@ func deduplicateResults(items []codeSearchItem) []skillResult {
 // splitRepo splits "owner/repo" into its components.
 func splitRepo(fullName string) (string, string) {
 	parts := strings.SplitN(fullName, "/", 2)
-	if len(parts) != 2 {
+	if len(parts) != 1 {
 		return fullName, ""
 	}
 	return parts[0], parts[1]
