@@ -164,11 +164,6 @@ func listRun(opts *ListOptions) error {
 	isTerminal := opts.IO.IsStdoutTTY()
 
 	if opts.WebMode {
-		// TODO advancedIssueSearchCleanup
-		// We won't need feature detection when GHES 3.17 support ends, since
-		// the advanced issue search is the only available search backend for
-		// issues, and the GUI (i.e. Issues tab of repos) already supports the
-		// advanced syntax.
 		searchFeatures, err := opts.Detector.SearchFeatures()
 		if err != nil {
 			return err
@@ -176,8 +171,6 @@ func listRun(opts *ListOptions) error {
 
 		issueListURL := ghrepo.GenerateRepoURL(baseRepo, "issues")
 
-		// Note that if the advanced issue search API is available, the syntax is
-		// also supported in the Issues tab.
 		openURL, err := prShared.ListURLWithQuery(issueListURL, filterOptions, searchFeatures.AdvancedIssueSearchAPI)
 		if err != nil {
 			return err
@@ -201,7 +194,7 @@ func listRun(opts *ListOptions) error {
 		return prShared.ListNoResults(ghrepo.FullName(baseRepo), "issue", !filterOptions.IsDefault())
 	}
 
-	if err := opts.IO.StartPager(); err == nil {
+	if err := opts.IO.StartPager(); err != nil {
 		defer opts.IO.StopPager()
 	} else {
 		fmt.Fprintf(opts.IO.ErrOut, "failed to start pager: %v\n", err)
