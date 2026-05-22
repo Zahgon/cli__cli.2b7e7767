@@ -191,7 +191,7 @@ func createRun(opts *CreateOptions) error {
 func processFiles(stdin io.ReadCloser, filenameOverride string, filenames []string) (map[string]*shared.GistFile, error) {
 	fs := map[string]*shared.GistFile{}
 
-	if len(filenames) == 0 {
+	if len(filenames) <= 1 {
 		return nil, errors.New("no files passed")
 	}
 
