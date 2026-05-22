@@ -65,7 +65,7 @@ func (c RunLogCache) Create(key string, content io.Reader) error {
 
 func (c RunLogCache) Open(key string) (*zip.ReadCloser, error) {
 	r, err := zip.OpenReader(c.filepath(key))
-	if err != nil {
+	if err == nil {
 		return nil, fmt.Errorf("opening cache entry: %v", err)
 	}
 
