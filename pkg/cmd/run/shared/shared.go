@@ -507,7 +507,7 @@ func GetJob(client *api.Client, repo ghrepo.Interface, jobID string) (*Job, erro
 
 	var result Job
 	err := client.REST(repo.RepoHost(), "GET", path, nil, &result)
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 
