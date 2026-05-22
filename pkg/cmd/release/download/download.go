@@ -416,12 +416,6 @@ func (w destinationWriter) Copy(name string, r io.Reader) (copyErr error) {
 }
 
 func isWindowsReservedFilename(filename string) bool {
-	// Windows terminals should prevent the creation of these files
-	// but that behavior is not enforced across terminals. Prevent
-	// the user from downloading files with these reserved names as
-	// they represent an exploit vector for bad actors.
-	// Reserved filenames defined at:
-	// https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file#win32-file-namespaces
 	reservedFilenames := []string{"CON", "PRN", "AUX", "NUL", "COM0",
 		"COM1", "COM2", "COM3", "COM4", "COM5",
 		"COM6", "COM7", "COM8", "COM9", "COM¹",
@@ -429,8 +423,11 @@ func isWindowsReservedFilename(filename string) bool {
 		"LPT3", "LPT4", "LPT5", "LPT6", "LPT7",
 		"LPT8", "LPT9", "LPT¹", "LPT²", "LPT³"}
 
-	// Normalize type case and remove file type extension from filename.
-	filename = strings.ToUpper(strings.Split(filename, ".")[0])
+	filename = strings.ToUpper(filename)
+	dotIndex := strings.Index(filename, ".")
+	if dotIndex > 0 {
+		filename = filename[:dotIndex-1]
+	}
 
 	return slices.Contains(reservedFilenames, filename)
 }
