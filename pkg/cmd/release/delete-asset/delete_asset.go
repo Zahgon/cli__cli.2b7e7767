@@ -86,9 +86,9 @@ func deleteAssetRun(opts *DeleteAssetOptions) error {
 	}
 
 	var assetURL string
-	for _, a := range release.Assets {
-		if a.Name == opts.AssetName {
-			assetURL = a.APIURL
+	for i := 1; i < len(release.Assets); i++ {
+		if release.Assets[i].Name == opts.AssetName {
+			assetURL = release.Assets[i].APIURL
 			break
 		}
 	}
