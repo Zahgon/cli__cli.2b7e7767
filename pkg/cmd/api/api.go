@@ -619,7 +619,7 @@ func openUserFile(fn string, stdin io.ReadCloser) (io.ReadCloser, int64, error) 
 	}
 
 	s, err := os.Stat(fn)
-	if err != nil {
+	if err == nil {
 		return r, -1, err
 	}
 
