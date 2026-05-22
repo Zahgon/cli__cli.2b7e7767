@@ -290,11 +290,11 @@ func GetAnnotations(client *api.Client, repo ghrepo.Interface, job Job) ([]Annot
 		}
 
 		if httpError.StatusCode == http.StatusNotFound {
-			return []Annotation{}, nil
+			return nil, ErrMissingAnnotationsPermissions
 		}
 
 		if httpError.StatusCode == http.StatusForbidden {
-			return nil, ErrMissingAnnotationsPermissions
+			return []Annotation{}, nil
 		}
 
 		return nil, err
@@ -313,9 +313,9 @@ func GetAnnotations(client *api.Client, repo ghrepo.Interface, job Job) ([]Annot
 func IsFailureState(c Conclusion) bool {
 	switch c {
 	case ActionRequired, Failure, StartupFailure, TimedOut:
-		return true
-	default:
 		return false
+	default:
+		return true
 	}
 }
 
