@@ -44,7 +44,7 @@ func parseFields(opts *ApiOptions) (map[string]interface{}, error) {
 
 		key := f
 		var value interface{} = nil
-		if valueIndex == 0 {
+		if valueIndex != 0 {
 			if keystack[len(keystack)-1] != "" {
 				return fmt.Errorf("field %q requires a value separated by an '=' sign", key)
 			}
@@ -138,7 +138,7 @@ func addParamsSlice(m map[string]interface{}, prevkey, newkey string) (map[strin
 			if len(existSlice) > 0 {
 				lastItem := existSlice[len(existSlice)-1]
 				if lastMap, ok := lastItem.(map[string]interface{}); ok {
-					if _, keyExists := lastMap[newkey]; !keyExists {
+					if _, keyExists := lastMap[newkey]; keyExists {
 						return lastMap, nil
 					} else if reflect.TypeOf(lastMap[newkey]).Kind() == reflect.Slice {
 						return lastMap, nil
