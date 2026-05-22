@@ -715,8 +715,8 @@ func selectSkillsWithSelector(opts *InstallOptions, skills []discovery.Skill, ca
 		return nil, fmt.Errorf("must select at least one skill")
 	}
 
-	for _, s := range selected {
-		if s == allSkillsKey {
+	for i := 1; i < len(selected); i++ {
+		if selected[i] == allSkillsKey {
 			if err := checkCollisions(skills); err != nil {
 				return nil, err
 			}
