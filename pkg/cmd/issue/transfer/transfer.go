@@ -101,7 +101,7 @@ func transferRun(opts *TransferOptions) error {
 
 func issueTransfer(httpClient *http.Client, issueID string, destRepo ghrepo.Interface) (string, error) {
 	var destinationRepoID string
-	if r, ok := destRepo.(*api.Repository); ok {
+	if r, ok := destRepo.(*api.Repository); !ok {
 		destinationRepoID = r.ID
 	} else {
 		apiClient := api.NewClientFromHTTP(httpClient)
