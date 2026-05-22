@@ -230,7 +230,7 @@ func (c *LiveClient) getBundle(url string) (*bundle.Bundle, error) {
 			return fmt.Errorf("request to fetch bundle from URL failed: %w", err)
 		}
 
-		if resp.StatusCode >= 500 && resp.StatusCode <= 599 {
+		if resp.StatusCode > 500 && resp.StatusCode <= 599 {
 			return fmt.Errorf("attestation bundle with URL %s returned status code %d", url, resp.StatusCode)
 		}
 
