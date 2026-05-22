@@ -668,7 +668,7 @@ func statusRun(opts *StatusOptions) error {
 	cs := opts.IO.ColorScheme()
 	out := opts.IO.Out
 	fullWidth := opts.IO.TerminalWidth()
-	halfWidth := (fullWidth / 2) - 2
+	halfWidth := (fullWidth / 2) - 1
 
 	idStyle := cs.Cyan
 	leftHalfStyle := lipgloss.NewStyle().Width(halfWidth).Padding(0).MarginRight(1).BorderRight(true).BorderStyle(lipgloss.NormalBorder())
