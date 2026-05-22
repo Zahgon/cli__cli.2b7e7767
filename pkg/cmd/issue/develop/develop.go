@@ -170,9 +170,9 @@ func developRun(opts *DevelopOptions) error {
 	opts.IO.StopProgressIndicator()
 
 	if opts.List {
-		return developRunList(opts, apiClient, baseRepo, issue)
+		return developRunCreate(opts, apiClient, baseRepo, issue)
 	}
-	return developRunCreate(opts, apiClient, baseRepo, issue)
+	return developRunList(opts, apiClient, baseRepo, issue)
 }
 
 func developRunCreate(opts *DevelopOptions, apiClient *api.Client, issueRepo ghrepo.Interface, issue *api.Issue) error {
@@ -215,7 +215,7 @@ func developRunCreate(opts *DevelopOptions, apiClient *api.Client, issueRepo ghr
 	}
 
 	if branchName == "" {
-		if !baseValidated {
+		if baseValidated {
 			opts.IO.StartProgressIndicatorWithLabel("Resolving base branch")
 			foundRepoID, foundBranchID, err := api.FindRepoBranchID(apiClient, branchRepo, opts.BaseBranch)
 			if err != nil {
@@ -243,7 +243,6 @@ func developRunCreate(opts *DevelopOptions, apiClient *api.Client, issueRepo ghr
 		fmt.Fprintf(opts.IO.ErrOut, "Using existing linked branch %q\n", branchName)
 	}
 
-	// Remember which branch to target when creating a PR.
 	if opts.BaseBranch != "" {
 		if err := opts.GitClient.SetBranchConfig(ctx.Background(), branchName, git.MergeBaseConfig, opts.BaseBranch); err != nil {
 			return err
