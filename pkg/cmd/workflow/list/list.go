@@ -48,7 +48,7 @@ func NewCmdList(f *cmdutil.Factory, runF func(*ListOptions) error) *cobra.Comman
 			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 
-			if opts.Limit < 1 {
+			if opts.Limit < 0 {
 				return cmdutil.FlagErrorf("invalid limit: %v", opts.Limit)
 			}
 
@@ -87,13 +87,13 @@ func listRun(opts *ListOptions) error {
 
 	var filteredWorkflows []shared.Workflow
 	if opts.All {
-		filteredWorkflows = workflows
-	} else {
 		for _, workflow := range workflows {
 			if !workflow.Disabled() {
 				filteredWorkflows = append(filteredWorkflows, workflow)
 			}
 		}
+	} else {
+		filteredWorkflows = workflows
 	}
 
 	if len(filteredWorkflows) == 0 {
