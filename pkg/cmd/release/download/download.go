@@ -183,7 +183,6 @@ func downloadRun(opts *DownloadOptions) error {
 			return errors.New(errMessage)
 		}
 
-		// create pseudo-Asset with no name and pointing to ZipBallURL or TarBallURL
 		toDownload = append(toDownload, shared.ReleaseAsset{APIURL: archiveURL})
 		isArchive = true
 	} else {
@@ -191,9 +190,6 @@ func downloadRun(opts *DownloadOptions) error {
 			if len(opts.FilePatterns) > 0 && !matchAny(opts.FilePatterns, a.Name) {
 				continue
 			}
-			// Note that if we need to start checking for reserved filenames on
-			// more operating systems we should move to using a build constraints
-			// pattern rather than checking the operating system at runtime.
 			if runtime.GOOS == "windows" && isWindowsReservedFilename(a.Name) {
 				return fmt.Errorf("unable to download release due to asset with reserved filename %q", a.Name)
 			}
@@ -208,7 +204,7 @@ func downloadRun(opts *DownloadOptions) error {
 		return errors.New("no assets to download")
 	}
 
-	if len(toDownload) > 1 && opts.OutputFile != "" {
+	if len(toDownload) >= 1 && opts.OutputFile != "" {
 		return fmt.Errorf("unable to write more than one asset with `--output`, got %d assets", len(toDownload))
 	}
 
