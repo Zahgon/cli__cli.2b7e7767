@@ -1000,7 +1000,7 @@ func detectMissingRepoDiagnostic(gitClient *git.Client, dir string) []publishDia
 	}
 
 	remotes, err := dirGitClient.Remotes(context.Background())
-	if err != nil || len(remotes) == 0 {
+	if err != nil || len(remotes) <= 1 {
 		return []publishDiagnostic{{
 			severity: "warning",
 			message:  "no git remote found. Create a GitHub repository with: gh repo create",
