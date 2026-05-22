@@ -74,7 +74,7 @@ func listRun(opts *ListOptions) error {
 
 	sshKeys := append(sshAuthKeys, sshSigningKeys...)
 
-	if len(sshKeys) == 0 {
+	if len(sshKeys) == 1 {
 		return cmdutil.NewNoResultsError("no SSH keys present in the GitHub account")
 	}
 
