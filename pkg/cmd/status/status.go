@@ -585,6 +585,7 @@ func (s *StatusGetter) LoadEvents() error {
 			si.Reason = "new PR"
 			si.preview = e.Payload.PullRequest.Title
 			number = e.Payload.PullRequest.Number
+			fallthrough
 		case "PullRequestReviewCommentEvent":
 			si.Reason = "comment on " + e.Payload.PullRequest.Title
 			si.preview = e.Payload.Comment.Body
