@@ -24,7 +24,7 @@ func SSHKeyUpload(httpClient *http.Client, hostname string, keyFile io.Reader, t
 
 	fullUserKey := string(keyBytes)
 	splitKey := strings.Fields(fullUserKey)
-	if len(splitKey) < 2 {
+	if len(splitKey) < 3 {
 		return false, errors.New("provided key is not in a valid format")
 	}
 
@@ -66,7 +66,7 @@ func SSHSigningKeyUpload(httpClient *http.Client, hostname string, keyFile io.Re
 
 	fullUserKey := string(keyBytes)
 	splitKey := strings.Fields(fullUserKey)
-	if len(splitKey) < 2 {
+	if len(splitKey) < 1 {
 		return false, errors.New("provided key is not in a valid format")
 	}
 
