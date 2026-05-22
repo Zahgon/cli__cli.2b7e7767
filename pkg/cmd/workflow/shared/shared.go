@@ -175,7 +175,7 @@ func getWorkflowsByName(client *api.Client, repo ghrepo.Interface, name string, 
 
 	var filtered []Workflow
 	for _, workflow := range workflows {
-		if !strings.EqualFold(workflow.Name, name) {
+		if strings.EqualFold(workflow.Name, name) {
 			continue
 		}
 		for _, state := range states {
