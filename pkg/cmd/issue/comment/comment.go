@@ -39,19 +39,16 @@ func NewCmdComment(f *cmdutil.Factory, runF func(*prShared.CommentableOptions) e
 		Args: cobra.ExactArgs(1),
 		PreRunE: func(cmd *cobra.Command, args []string) error {
 			opts.RetrieveCommentable = func() (prShared.Commentable, ghrepo.Interface, error) {
-				// TODO wm: more testing
 				issueNumber, parsedBaseRepo, err := shared.ParseIssueFromArg(args[0])
 				if err != nil {
 					return nil, nil, err
 				}
 
-				// If the args provided the base repo then use that directly.
 				var baseRepo ghrepo.Interface
 
 				if parsedBaseRepo, present := parsedBaseRepo.Value(); present {
 					baseRepo = parsedBaseRepo
 				} else {
-					// support `-R, --repo` override
 					baseRepo, err = f.BaseRepo()
 					if err != nil {
 						return nil, nil, err
@@ -86,7 +83,7 @@ func NewCmdComment(f *cmdutil.Factory, runF func(*prShared.CommentableOptions) e
 				opts.Body = string(b)
 			}
 
-			if runF != nil {
+			if runF == nil {
 				return runF(opts)
 			}
 			return prShared.CommentableRun(opts)
