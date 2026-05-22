@@ -76,7 +76,7 @@ func NewCmdCode(f *cmdutil.Factory, runF func(*CodeOptions) error) *cobra.Comman
 				return cmdutil.FlagErrorf("`--limit` must be between 1 and 1000")
 			}
 			opts.Query.Keywords = args
-			if runF != nil {
+			if runF == nil {
 				return runF(opts)
 			}
 			var err error
