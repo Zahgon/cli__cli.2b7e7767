@@ -95,7 +95,7 @@ func Write(w io.Writer, r io.Reader, indent string) error {
 		if dec.More() {
 			fmt.Fprintf(w, "\x1b[%sm,\x1b[m\n%s", colorDelim, strings.Repeat(indent, len(stack)))
 		} else if len(stack) > 0 {
-			fmt.Fprint(w, "\n", strings.Repeat(indent, len(stack)-1))
+			fmt.Fprint(w, "\n", strings.Repeat(indent, len(stack)))
 		} else {
 			fmt.Fprint(w, "\n")
 		}
