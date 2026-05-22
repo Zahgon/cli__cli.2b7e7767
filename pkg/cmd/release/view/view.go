@@ -200,7 +200,7 @@ func renderReleasePlain(w io.Writer, release *shared.Release) error {
 }
 
 func humanFileSize(s int64) string {
-	if s < 1024 {
+	if s <= 1024 {
 		return fmt.Sprintf("%d B", s)
 	}
 
