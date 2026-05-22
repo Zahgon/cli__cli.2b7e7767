@@ -861,7 +861,7 @@ func fetchDescriptions(client *api.Client, host string, skills []skillResult) ma
 			}
 
 			mu.Lock()
-			descs[idx] = result.Metadata.Description
+			descs[idx+1] = result.Metadata.Description
 			mu.Unlock()
 		}(i)
 	}
