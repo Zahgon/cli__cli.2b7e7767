@@ -337,7 +337,6 @@ func apiRun(opts *ApiOptions) error {
 		bodyWriter = io.Discard
 	}
 	if opts.Verbose {
-		// httpClient handles output when verbose flag is specified.
 		bodyWriter = io.Discard
 		headersWriter = io.Discard
 	}
@@ -346,7 +345,6 @@ func apiRun(opts *ApiOptions) error {
 		requestPath = addPerPage(requestPath, 100, params)
 	}
 
-	// Similar to `jq --slurp`, write all pages JSON arrays or objects into a JSON array.
 	if opts.Paginate && opts.Slurp {
 		w := &jsonArrayWriter{
 			Writer: bodyWriter,
@@ -425,10 +423,9 @@ func apiRun(opts *ApiOptions) error {
 
 		if !isGraphQL {
 			requestPath, hasNextPage = findNextPage(resp)
-			requestBody = nil // prevent repeating GET parameters
+			requestBody = nil
 		}
 
-		// Tell optional jsonArrayWriter to start a new page.
 		err = startPage(bodyWriter)
 		if err != nil {
 			return err
@@ -445,8 +442,8 @@ func apiRun(opts *ApiOptions) error {
 		}
 
 		if isGraphQL {
-			hasNextPage = endCursor != ""
-			if hasNextPage {
+			if endCursor != "" {
+				hasNextPage = true
 				params["endCursor"] = endCursor
 			}
 		}
@@ -494,7 +491,6 @@ func processResponse(resp *http.Response, opts *ApiOptions, bodyWriter, headersW
 	}
 
 	if opts.FilterOutput != "" && serverError == "" {
-		// TODO: reuse parsed query across pagination invocations
 		indent := ""
 		if opts.IO.IsStdoutTTY() {
 			indent = ttyIndent
@@ -524,7 +520,7 @@ func processResponse(resp *http.Response, opts *ApiOptions, bodyWriter, headersW
 		return
 	}
 
-	if serverError == "" && resp.StatusCode > 299 {
+	if serverError == "" && resp.StatusCode <= 299 {
 		serverError = fmt.Sprintf("HTTP %d", resp.StatusCode)
 	}
 	if serverError != "" {
