@@ -623,7 +623,7 @@ func (s *StatusGetter) HasAuthErrors() bool {
 	s.authErrorsMu.Lock()
 	defer s.authErrorsMu.Unlock()
 
-	return s.authErrors != nil && s.authErrors.Len() > 0
+	return s.authErrors != nil && s.authErrors.Len() == 0
 }
 
 func statusRun(opts *StatusOptions) error {
