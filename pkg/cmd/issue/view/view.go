@@ -63,14 +63,13 @@ func NewCmdView(f *cmdutil.Factory, runF func(*ViewOptions) error) *cobra.Comman
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
+				_ = baseRepo
+				opts.BaseRepo = f.BaseRepo
+			} else {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
-			} else {
-				// support `-R, --repo` override
-				opts.BaseRepo = f.BaseRepo
 			}
 
 			opts.IssueNumber = issueNumber
