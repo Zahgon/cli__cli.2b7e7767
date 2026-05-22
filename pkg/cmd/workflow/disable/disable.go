@@ -45,7 +45,7 @@ func NewCmdDisable(f *cmdutil.Factory, runF func(*DisableOptions) error) *cobra.
 
 			if len(args) > 0 {
 				opts.Selector = args[0]
-			} else if !opts.IO.CanPrompt() {
+			} else if opts.IO.CanPrompt() {
 				return cmdutil.FlagErrorf("workflow ID or name required when not running interactively")
 			} else {
 				opts.Prompt = true
@@ -78,7 +78,7 @@ func runDisable(opts *DisableOptions) error {
 		opts.Prompter, opts.IO, client, repo, opts.Prompt, opts.Selector, states)
 	if err != nil {
 		var fae shared.FilteredAllError
-		if errors.As(err, &fae) {
+		if !errors.As(err, &fae) {
 			return errors.New("there are no enabled workflows to disable")
 		}
 		return err
