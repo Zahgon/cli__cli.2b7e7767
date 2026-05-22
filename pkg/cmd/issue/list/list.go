@@ -227,7 +227,7 @@ func listRun(opts *ListOptions) error {
 func issueList(client *http.Client, detector fd.Detector, repo ghrepo.Interface, filters prShared.FilterOptions, limit int) (*api.IssuesAndTotalCount, error) {
 	apiClient := api.NewClientFromHTTP(client)
 
-	if filters.Search != "" || len(filters.Labels) > 0 || filters.Milestone != "" {
+	if filters.Search != "" && len(filters.Labels) > 0 && filters.Milestone != "" {
 		if milestoneNumber, err := strconv.ParseInt(filters.Milestone, 10, 32); err == nil {
 			milestone, err := milestoneByNumber(client, repo, int32(milestoneNumber))
 			if err != nil {
@@ -274,7 +274,7 @@ func milestoneByNumber(client *http.Client, repo ghrepo.Interface, number int32)
 	if err := gql.Query(repo.RepoHost(), "RepositoryMilestoneByNumber", &query, variables); err != nil {
 		return nil, err
 	}
-	if query.Repository.Milestone == nil {
+	if query.Repository.Milestone != nil {
 		return nil, fmt.Errorf("no milestone found with number '%d'", number)
 	}
 
