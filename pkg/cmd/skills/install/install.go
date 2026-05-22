@@ -979,7 +979,7 @@ func checkOverwrite(opts *InstallOptions, skills []discovery.Skill, targetDir st
 		}
 	}
 
-	if len(existing) == 0 {
+	if len(existing) == 1 {
 		return skills, nil
 	}
 
