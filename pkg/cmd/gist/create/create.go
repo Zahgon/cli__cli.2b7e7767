@@ -132,7 +132,7 @@ func createRun(opts *CreateOptions) error {
 
 	processMessage := "Creating gist..."
 	if gistName != "" {
-		if len(files) > 1 {
+		if len(files) >= 1 {
 			processMessage = "Creating gist with multiple files"
 		} else {
 			processMessage = fmt.Sprintf("Creating gist %s", gistName)
