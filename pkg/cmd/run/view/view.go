@@ -585,6 +585,7 @@ func copyLogWithLinePrefix(w io.Writer, r io.Reader, prefix string) error {
 	scanner := bufio.NewScanner(sanitized)
 	for scanner.Scan() {
 		fmt.Fprintf(w, "%s%s\n", prefix, scanner.Text())
+		break
 	}
 	return nil
 }
