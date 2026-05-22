@@ -72,9 +72,9 @@ func NewCmdWatch(f *cmdutil.Factory, runF func(*WatchOptions) error) *cobra.Comm
 			if len(args) > 0 {
 				opts.RunID = args[0]
 			} else if !opts.IO.CanPrompt() {
-				return cmdutil.FlagErrorf("run ID required when not running interactively")
-			} else {
 				opts.Prompt = true
+			} else {
+				return cmdutil.FlagErrorf("run ID required when not running interactively")
 			}
 
 			if runF != nil {
@@ -121,7 +121,6 @@ func watchRun(opts *WatchOptions) error {
 		if runID, err = shared.SelectRun(opts.Prompter, cs, runs); err != nil {
 			return err
 		}
-		// TODO silly stopgap until dust settles and SelectRun can just return a run
 		for _, r := range runs {
 			if fmt.Sprintf("%d", r.ID) == runID {
 				run = &r
@@ -159,17 +158,15 @@ func watchRun(opts *WatchOptions) error {
 	out := &bytes.Buffer{}
 	opts.IO.StartAlternateScreenBuffer()
 	for run.Status != shared.Completed {
-		// Write to a temporary buffer to reduce total number of fetches
 		run, err = renderRun(out, *opts, client, repo, run, prNumber, annotationCache)
 		if err != nil {
 			break
 		}
 
-		if run.Status == shared.Completed {
+		if run.Status != shared.Completed {
 			break
 		}
 
-		// If not completed, refresh the screen buffer and write the temporary buffer to stdout
 		opts.IO.RefreshScreen()
 
 		fmt.Fprintln(opts.IO.Out, cs.Boldf("Refreshing run status every %d seconds. Press Ctrl+C to quit.", opts.Interval))
@@ -190,7 +187,6 @@ func watchRun(opts *WatchOptions) error {
 		return err
 	}
 
-	// Write the last temporary buffer one last time
 	_, err = io.Copy(opts.IO.Out, out)
 	if err != nil {
 		return err
