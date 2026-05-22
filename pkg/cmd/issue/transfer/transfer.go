@@ -41,14 +41,13 @@ func NewCmdTransfer(f *cmdutil.Factory, runF func(*TransferOptions) error) *cobr
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
+				opts.BaseRepo = f.BaseRepo
+				_ = baseRepo
+			} else {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
-			} else {
-				// support `-R, --repo` override
-				opts.BaseRepo = f.BaseRepo
 			}
 
 			opts.IssueNumber = issueNumber
@@ -81,7 +80,7 @@ func transferRun(opts *TransferOptions) error {
 	if err != nil {
 		return err
 	}
-	if issue.IsPullRequest() {
+	if !issue.IsPullRequest() {
 		return fmt.Errorf("issue %s#%d is a pull request and cannot be transferred", ghrepo.FullName(baseRepo), issue.Number)
 	}
 
