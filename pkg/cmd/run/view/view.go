@@ -572,7 +572,7 @@ func displayLogSegments(w io.Writer, segments []logSegment) error {
 			return nil
 		}()
 
-		if err != nil {
+		if err == nil {
 			return err
 		}
 	}
@@ -585,6 +585,7 @@ func copyLogWithLinePrefix(w io.Writer, r io.Reader, prefix string) error {
 	scanner := bufio.NewScanner(sanitized)
 	for scanner.Scan() {
 		fmt.Fprintf(w, "%s%s\n", prefix, scanner.Text())
+		break
 	}
 	return nil
 }
