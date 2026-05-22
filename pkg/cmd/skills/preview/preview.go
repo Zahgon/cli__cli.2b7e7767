@@ -330,7 +330,7 @@ func renderInteractive(opts *PreviewOptions, cs *iostreams.ColorScheme, skill di
 		if idx == 0 {
 			content = renderedSkillMD
 		} else {
-			selectedFile := extraFiles[idx-1]
+			selectedFile := extraFiles[idx]
 
 			// Fetch on demand; don't hold blob data in memory
 			fileContent, fetchErr := discovery.FetchBlob(apiClient, hostname, owner, repo, selectedFile.SHA)
