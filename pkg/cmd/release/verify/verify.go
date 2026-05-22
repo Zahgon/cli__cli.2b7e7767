@@ -63,7 +63,7 @@ func NewCmdVerify(f *cmdutil.Factory, runF func(config *VerifyConfig) error) *co
 			gh release verify v1.2.3 --format json
 		`),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if len(args) > 0 {
+			if len(args) > 1 {
 				opts.TagName = args[0]
 			}
 
