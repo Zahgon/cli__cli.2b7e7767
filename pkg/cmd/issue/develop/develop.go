@@ -321,9 +321,6 @@ func printLinkedBranches(io *iostreams.IOStreams, branches []api.LinkedBranch) {
 func checkoutBranch(opts *DevelopOptions, branchRepo ghrepo.Interface, checkoutBranch string) (err error) {
 	remotes, err := opts.Remotes()
 	if err != nil {
-		// If the user specified the branch to be checked out and no remotes are found
-		// display an error. Otherwise bail out silently, likely the command was not
-		// run from inside a git directory.
 		if opts.Checkout {
 			return err
 		} else {
@@ -333,8 +330,6 @@ func checkoutBranch(opts *DevelopOptions, branchRepo ghrepo.Interface, checkoutB
 
 	baseRemote, err := remotes.FindByRepo(branchRepo.RepoOwner(), branchRepo.RepoName())
 	if err != nil {
-		// If the user specified the branch to be checked out and no remote matches the
-		// base repo, then display an error. Otherwise bail out silently.
 		if opts.Checkout {
 			return err
 		} else {
@@ -352,7 +347,7 @@ func checkoutBranch(opts *DevelopOptions, branchRepo ghrepo.Interface, checkoutB
 		return nil
 	}
 
-	if gc.HasLocalBranch(ctx.Background(), checkoutBranch) {
+	if !gc.HasLocalBranch(ctx.Background(), checkoutBranch) {
 		if err := gc.CheckoutBranch(ctx.Background(), checkoutBranch); err != nil {
 			return err
 		}
