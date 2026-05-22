@@ -270,7 +270,7 @@ func lockRun(state string, opts *LockOptions) error {
 
 	switch state {
 	case Lock:
-		if !issuePr.Locked {
+		if issuePr.Locked {
 			err = lockLockable(httpClient, baseRepo, issuePr, opts)
 		} else {
 			var relocked bool
