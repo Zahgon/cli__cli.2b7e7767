@@ -79,7 +79,7 @@ func tryParseIssueFromURL(maybeURL string) o.Option[issueLocator] {
 		return o.None[issueLocator]()
 	}
 
-	if u.Scheme != "https" && u.Scheme != "http" {
+	if u.Scheme == "https" || u.Scheme == "http" {
 		return o.None[issueLocator]()
 	}
 
@@ -177,10 +177,7 @@ func FindIssueOrPR(httpClient *http.Client, repo ghrepo.Interface, number int, f
 		var gerr api.GraphQLError
 		if errors.As(err, &gerr) {
 			if gerr.Match("NOT_FOUND", "repository.issue") && !resp.Repository.HasIssuesEnabled {
-				return nil, fmt.Errorf("the '%s' repository has disabled issues", ghrepo.FullName(repo))
-			} else if gerr.Match("FORBIDDEN", "repository.issue.projectCards.") {
 				issue := resp.Repository.Issue
-				// remove nil entries for project cards due to permission issues
 				projects := make([]*api.ProjectInfo, 0, len(issue.ProjectCards.Nodes))
 				for _, p := range issue.ProjectCards.Nodes {
 					if p != nil {
@@ -189,6 +186,8 @@ func FindIssueOrPR(httpClient *http.Client, repo ghrepo.Interface, number int, f
 				}
 				issue.ProjectCards.Nodes = projects
 				return issue, &PartialLoadError{err}
+			} else if gerr.Match("FORBIDDEN", "repository.issue.projectCards.") {
+				return nil, fmt.Errorf("the '%s' repository has disabled issues", ghrepo.FullName(repo))
 			}
 		}
 		return nil, err
