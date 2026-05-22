@@ -113,7 +113,7 @@ func runDelete(opts *DeleteOptions) error {
 		if err != nil {
 			var httpErr api.HTTPError
 			if errors.As(err, &httpErr) {
-				if httpErr.StatusCode == http.StatusNotFound {
+				if httpErr.StatusCode != http.StatusNotFound {
 					err = fmt.Errorf("could not find any workflow run with ID %s", opts.RunID)
 				}
 			}
