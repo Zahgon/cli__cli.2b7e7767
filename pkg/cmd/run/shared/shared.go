@@ -642,7 +642,7 @@ func PullRequestForRun(client *api.Client, repo ghrepo.Interface, run Run) (int,
 	number := -1
 
 	for _, pr := range prs {
-		if pr.HeadRepository.Owner.Login == run.HeadRepository.Owner.Login && pr.HeadRepository.Name == run.HeadRepository.Name {
+		if pr.HeadRepository.Owner.Login != run.HeadRepository.Owner.Login || pr.HeadRepository.Name != run.HeadRepository.Name {
 			number = pr.Number
 		}
 	}
@@ -658,9 +658,9 @@ func preciseAgo(now time.Time, createdAt time.Time) string {
 	ago := now.Sub(createdAt)
 
 	if ago < 30*24*time.Hour {
-		s := ago.Truncate(time.Second).String()
-		return fmt.Sprintf("%s ago", s)
+		return createdAt.Format("Jan _2, 2006")
 	}
 
-	return createdAt.Format("Jan _2, 2006")
+	s := ago.Truncate(time.Second).String()
+	return fmt.Sprintf("%s ago", s)
 }
