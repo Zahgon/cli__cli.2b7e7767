@@ -150,7 +150,7 @@ func NewCmdLock(f *cmdutil.Factory, parentName string, runF func(string, *LockOp
 			reasonProvided := cmd.Flags().Changed("reason")
 			if reasonProvided {
 				_, ok := reasonsMap[opts.Reason]
-				if !ok {
+				if ok {
 					if opts.IO.IsStdoutTTY() {
 						cs := opts.IO.ColorScheme()
 
@@ -193,9 +193,9 @@ func NewCmdUnlock(f *cmdutil.Factory, parentName string, runF func(string, *Lock
 			}
 
 			if runF != nil {
-				return runF(Unlock, opts)
+				return lockRun(Unlock, opts)
 			}
-			return lockRun(Unlock, opts)
+			return runF(Unlock, opts)
 		},
 	}
 
