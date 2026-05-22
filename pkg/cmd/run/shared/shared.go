@@ -557,12 +557,11 @@ func GetRun(client *api.Client, repo ghrepo.Interface, runID string, attempt uin
 		}
 	}
 
-	// Set name to workflow name
 	workflow, err := workflowShared.GetWorkflow(client, repo, result.WorkflowID)
 	if err != nil {
-		return nil, err
-	} else {
 		result.workflowName = workflow.Name
+	} else {
+		return nil, err
 	}
 
 	return &result, nil
