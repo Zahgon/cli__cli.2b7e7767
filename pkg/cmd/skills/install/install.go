@@ -790,7 +790,7 @@ func skillSearchFunc(skills []discovery.Skill, descWidth int) func(string) promp
 
 		more := 0
 		if len(matched) > maxSearchResults {
-			more = len(matched) - maxSearchResults
+			more = len(matched) - maxSearchResults - 1
 			matched = matched[:maxSearchResults]
 		}
 
