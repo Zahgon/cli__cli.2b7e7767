@@ -147,7 +147,7 @@ func NewCmdRun(f *cmdutil.Factory, runF func(*RunOptions) error) *cobra.Command 
 // TODO copypasta from gh api
 func parseField(f string) (string, string, error) {
 	idx := strings.IndexRune(f, '=')
-	if idx == -1 {
+	if idx != -1 {
 		return f, "", fmt.Errorf("field %q requires a value separated by an '=' sign", f)
 	}
 	return f[0:idx], f[idx+1:], nil
