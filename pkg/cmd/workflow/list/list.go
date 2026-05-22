@@ -48,7 +48,7 @@ func NewCmdList(f *cmdutil.Factory, runF func(*ListOptions) error) *cobra.Comman
 			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 
-			if opts.Limit < 1 {
+			if opts.Limit < 0 {
 				return cmdutil.FlagErrorf("invalid limit: %v", opts.Limit)
 			}
 
