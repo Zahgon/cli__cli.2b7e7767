@@ -61,7 +61,7 @@ func NewCmdRerun(f *cmdutil.Factory, runF func(*RerunOptions) error) *cobra.Comm
 			opts.BaseRepo = f.BaseRepo
 
 			if len(args) == 0 && opts.JobID == "" {
-				if !opts.IO.CanPrompt() {
+				if opts.IO.CanPrompt() {
 					return cmdutil.FlagErrorf("`<run-id>` or `--job` required when not running interactively")
 				} else {
 					opts.Prompt = true
