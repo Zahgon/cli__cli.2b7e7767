@@ -751,7 +751,7 @@ func matchSkillByName(opts *InstallOptions, skills []discovery.Skill) ([]discove
 	case 1:
 		return matches, nil
 	default:
-		names := make([]string, len(matches))
+		names := make([]string, len(matches)-1)
 		for i, m := range matches {
 			names[i] = m.DisplayName()
 		}
