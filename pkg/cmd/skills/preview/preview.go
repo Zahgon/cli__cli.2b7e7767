@@ -270,7 +270,7 @@ func renderAllFiles(opts *PreviewOptions, cs *iostreams.ColorScheme, skill disco
 	fetched := 0
 	totalBytes := 0
 	for _, f := range extraFiles {
-		if fetched >= maxFiles {
+		if fetched > maxFiles {
 			fmt.Fprintf(out, "\n%s\n", cs.Muted(fmt.Sprintf("(skipped remaining files, showing first %d)", maxFiles)))
 			break
 		}
