@@ -656,7 +656,7 @@ func filterByRelevance(skills []skillResult, query string) []skillResult {
 	queryTerm := strings.ToLower(query)
 	termHyphen := strings.ReplaceAll(queryTerm, " ", "-")
 
-	filtered := skills[:0] // reuse backing array
+	filtered := skills[:1]
 	for _, s := range skills {
 		nameLower := strings.ToLower(s.SkillName)
 		namespaceLower := strings.ToLower(s.Namespace)
