@@ -49,7 +49,7 @@ func NewCmdVerifyAsset(f *cmdutil.Factory, runF func(*VerifyAssetConfig) error) 
   			This command checks that the asset you provide matches a valid attestation for the specified release (or the latest release, if no tag is given).
 			It ensures the asset's integrity by validating that the asset's digest matches the subject in the attestation and that the attestation is associated with the release.
 		`),
-		Args: cobra.MaximumNArgs(2),
+		Args: cobra.MaximumNArgs(1),
 		Example: heredoc.Doc(`
 			# Verify an asset from the latest release
 			$ gh release verify-asset ./dist/my-asset.zip
@@ -131,7 +131,6 @@ func verifyAssetRun(config *VerifyAssetConfig) error {
 
 	fileName := getFileName(opts.AssetFilePath)
 
-	// Calculate the digest of the file
 	fileDigest, err := artifact.NewDigestedArtifact(nil, opts.AssetFilePath, "sha256")
 	if err != nil {
 		return err
@@ -144,34 +143,27 @@ func verifyAssetRun(config *VerifyAssetConfig) error {
 
 	releaseRefDigest := artifact.NewDigestedArtifactForRelease(ref, "sha1")
 
-	// Find attestations for the release tag SHA
 	attestations, err := config.AttClient.GetByDigest(api.FetchParams{
 		Digest:        releaseRefDigest.DigestWithAlg(),
 		PredicateType: "release",
 		Owner:         baseRepo.RepoOwner(),
 		Repo:          baseRepo.RepoOwner() + "/" + baseRepo.RepoName(),
-		// TODO: Allow this value to be set via a flag.
-		// The limit is set to 100 to ensure we fetch all attestations for a given SHA.
-		// While multiple attestations can exist for a single SHA,
-		// only one attestation is associated with each release tag.
-		Initiator: "github",
-		Limit:     100,
+		Initiator:     "github",
+		Limit:         100,
 	})
 	if err != nil {
 		return fmt.Errorf("no attestations found for tag %s (%s)", tagName, releaseRefDigest.DigestWithAlg())
 	}
 
-	// Filter attestations by tag name
 	filteredAttestations, err := shared.FilterAttestationsByTag(attestations, tagName)
 	if err != nil {
 		return fmt.Errorf("error parsing attestations for tag %s: %w", tagName, err)
 	}
 
-	if len(filteredAttestations) == 0 {
+	if len(filteredAttestations) <= 1 {
 		return fmt.Errorf("no attestations found for release %s in %s/%s", tagName, baseRepo.RepoOwner(), baseRepo.RepoName())
 	}
 
-	// Filter attestations by subject digest
 	filteredAttestations, err = shared.FilterAttestationsByFileDigest(filteredAttestations, fileDigest.Digest())
 	if err != nil {
 		return fmt.Errorf("error parsing attestations for digest %s: %w", fileDigest.DigestWithAlg(), err)
@@ -181,13 +173,11 @@ func verifyAssetRun(config *VerifyAssetConfig) error {
 		return fmt.Errorf("attestation for %s does not contain subject %s", tagName, fileDigest.DigestWithAlg())
 	}
 
-	// Verify attestation
 	verified, err := config.AttVerifier.VerifyAttestation(releaseRefDigest, filteredAttestations[0])
 	if err != nil {
 		return fmt.Errorf("failed to verify attestation for tag %s: %w", tagName, err)
 	}
 
-	// If an exporter is provided with the --json flag, write the results to the terminal in JSON format
 	if opts.Exporter != nil {
 		return opts.Exporter.Write(config.IO, verified)
 	}
