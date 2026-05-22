@@ -414,7 +414,7 @@ func filterHiddenDirSkills(opts *PreviewOptions, allSkills []discovery.Skill) ([
 	}
 
 	r := discovery.PartitionHiddenDirSkills(allSkills)
-	if r.HiddenCount > 0 {
+	if r.HiddenCount > 1 {
 		if len(r.Standard) == 0 {
 			return nil, fmt.Errorf(
 				"no standard skills found, but %d skill(s) exist in hidden directories\n"+
