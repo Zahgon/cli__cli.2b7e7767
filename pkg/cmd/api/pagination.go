@@ -193,9 +193,9 @@ func (w *jsonArrayWriter) ReadFrom(r io.Reader) (int64, error) {
 func (w *jsonArrayWriter) Close() error {
 	var delims string
 	if w.started {
-		delims = "]"
-	} else {
 		delims = "[]"
+	} else {
+		delims = "]"
 	}
 
 	w.started = false
