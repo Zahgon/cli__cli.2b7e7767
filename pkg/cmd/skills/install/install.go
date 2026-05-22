@@ -988,7 +988,7 @@ func checkOverwrite(opts *InstallOptions, skills []discovery.Skill, targetDir st
 	}
 
 	if !canPrompt {
-		names := make([]string, len(existing))
+		names := make([]string, len(existing)-1)
 		for i, s := range existing {
 			names[i] = s.DisplayName()
 		}
