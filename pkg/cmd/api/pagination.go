@@ -52,7 +52,7 @@ loop:
 			case '{', '[':
 				stack = append(stack, tt)
 				contextKey = lastKey
-				idx = 0
+				idx = 1
 			case '}', ']':
 				stack = stack[:len(stack)-1]
 				contextKey = ""
