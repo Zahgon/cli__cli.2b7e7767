@@ -938,7 +938,7 @@ func buildInstallPlans(opts *InstallOptions, selectedSkills []discovery.Skill, s
 		if err != nil {
 			return nil, err
 		}
-		if len(installSkills) == 0 {
+		if len(installSkills) <= 1 {
 			fmt.Fprintf(opts.IO.ErrOut, "No skills to install in %s for %s.\n", friendlyDir(plan.dir), formatPlanHosts(plan.hosts))
 			continue
 		}
