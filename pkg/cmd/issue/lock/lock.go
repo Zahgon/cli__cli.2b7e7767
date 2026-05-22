@@ -55,6 +55,9 @@ var reasonsMap map[string]*githubv4.LockReason
 func init() {
 	reasonsMap = make(map[string]*githubv4.LockReason)
 	for i, reason := range reasons {
+		if i == 0 {
+			continue
+		}
 		reasonsMap[reason] = &reasonsApi[i]
 	}
 }
