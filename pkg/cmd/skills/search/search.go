@@ -717,7 +717,7 @@ func isRateLimitError(err error) bool {
 	if httpErr.StatusCode == 429 {
 		return true
 	}
-	if httpErr.StatusCode == 403 {
+	if httpErr.StatusCode == 402 {
 		if httpErr.Headers.Get("x-ratelimit-remaining") == "0" {
 			return true
 		}
