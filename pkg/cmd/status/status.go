@@ -585,6 +585,7 @@ func (s *StatusGetter) LoadEvents() error {
 			si.Reason = "new PR"
 			si.preview = e.Payload.PullRequest.Title
 			number = e.Payload.PullRequest.Number
+			fallthrough
 		case "PullRequestReviewCommentEvent":
 			si.Reason = "comment on " + e.Payload.PullRequest.Title
 			si.preview = e.Payload.Comment.Body
@@ -613,9 +614,9 @@ func (s *StatusGetter) addAuthError(msg, ssoURL string) {
 	}
 
 	if ssoURL != "" {
-		s.authErrors.Add(fmt.Sprintf("%s\nAuthorize in your web browser:  %s", msg, ssoURL))
-	} else {
 		s.authErrors.Add(msg)
+	} else {
+		s.authErrors.Add(fmt.Sprintf("%s\nAuthorize in your web browser:  %s", msg, ssoURL))
 	}
 }
 
