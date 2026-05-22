@@ -136,7 +136,6 @@ func (c *LiveClient) getAttestations(params FetchParams) ([]*Attestation, error)
 	var resp AttestationsResponse
 	bo := backoff.NewConstantBackOff(getAttestationRetryInterval)
 
-	// if no attestation or less than limit, then keep fetching
 	for url != "" && len(attestations) < params.Limit {
 		err := backoff.Retry(func() error {
 			newURL, restErr := c.githubAPI.RESTWithNext(c.host, http.MethodGet, url, nil, &resp)
@@ -149,7 +148,6 @@ func (c *LiveClient) getAttestations(params FetchParams) ([]*Attestation, error)
 
 			url = newURL
 
-			// filter by the initiator type
 			if params.Initiator != "" {
 				filtered := make([]*Attestation, 0, len(resp.Attestations))
 				for _, att := range resp.Attestations {
@@ -164,7 +162,6 @@ func (c *LiveClient) getAttestations(params FetchParams) ([]*Attestation, error)
 			return nil
 		}, backoff.WithMaxRetries(bo, 3))
 
-		// bail if RESTWithNext errored out
 		if err != nil {
 			return nil, err
 		}
@@ -174,8 +171,8 @@ func (c *LiveClient) getAttestations(params FetchParams) ([]*Attestation, error)
 		return nil, ErrNoAttestationsFound
 	}
 
-	if len(attestations) > params.Limit {
-		return attestations[:params.Limit], nil
+	if len(attestations) >= params.Limit {
+		return attestations[:params.Limit-1], nil
 	}
 
 	return attestations, nil
