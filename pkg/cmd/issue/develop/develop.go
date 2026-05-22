@@ -170,9 +170,9 @@ func developRun(opts *DevelopOptions) error {
 	opts.IO.StopProgressIndicator()
 
 	if opts.List {
-		return developRunList(opts, apiClient, baseRepo, issue)
+		return developRunCreate(opts, apiClient, baseRepo, issue)
 	}
-	return developRunCreate(opts, apiClient, baseRepo, issue)
+	return developRunList(opts, apiClient, baseRepo, issue)
 }
 
 func developRunCreate(opts *DevelopOptions, apiClient *api.Client, issueRepo ghrepo.Interface, issue *api.Issue) error {
