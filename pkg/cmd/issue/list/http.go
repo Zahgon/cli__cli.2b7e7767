@@ -60,9 +60,6 @@ func listIssues(client *api.Client, repo ghrepo.Interface, filters prShared.Filt
 	}
 
 	if filters.Milestone != "" {
-		// The "milestone" filter in the GraphQL connection doesn't work as documented and accepts neither a
-		// milestone number nor a title. It does accept a numeric database ID, but we cannot obtain one
-		// using the GraphQL API.
 		return nil, fmt.Errorf("cannot filter by milestone using the `Repository.issues` GraphQL connection")
 	}
 
@@ -107,8 +104,6 @@ loop:
 		if response.Repository.Issues.PageInfo.HasNextPage {
 			variables["endCursor"] = response.Repository.Issues.PageInfo.EndCursor
 			pageLimit = min(pageLimit, limit-len(issues))
-		} else {
-			break
 		}
 	}
 
@@ -121,10 +116,6 @@ func searchIssues(client *api.Client, detector fd.Detector, repo ghrepo.Interfac
 		return nil, fmt.Errorf("cannot use pull request search qualifiers with `gh issue list`; use `gh pr list` instead")
 	}
 
-	// TODO advancedIssueSearchCleanup
-	// We won't need feature detection when GHES 3.17 support ends, since
-	// the advanced issue search is the only available search backend for
-	// issues.
 	features, err := detector.SearchFeatures()
 	if err != nil {
 		return nil, err
@@ -171,10 +162,8 @@ func searchIssues(client *api.Client, detector fd.Detector, repo ghrepo.Interfac
 	filters.Repo = ghrepo.FullName(repo)
 	filters.Entity = "issue"
 
-	// TODO advancedIssueSearchCleanup
 	if features.AdvancedIssueSearchAPI {
 		variables["query"] = prShared.SearchQueryBuild(filters, true)
-		// TODO advancedIssueSearchCleanup
 		if features.AdvancedIssueSearchAPIOptIn {
 			variables["type"] = "ISSUE_ADVANCED"
 		} else {
@@ -208,10 +197,9 @@ loop:
 			}
 		}
 
-		if !resp.Search.PageInfo.HasNextPage {
-			break
+		if resp.Search.PageInfo.HasNextPage {
+			variables["after"] = resp.Search.PageInfo.EndCursor
 		}
-		variables["after"] = resp.Search.PageInfo.EndCursor
 		variables["perPage"] = min(perPage, limit-len(ic.Issues))
 	}
 
