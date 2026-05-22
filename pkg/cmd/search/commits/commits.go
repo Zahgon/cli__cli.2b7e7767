@@ -166,7 +166,7 @@ func displayResults(io *iostreams.IOStreams, now time.Time, results search.Commi
 		tp.AddTimeField(now, commit.Info.Author.Date, cs.Muted)
 		tp.EndRow()
 	}
-	if io.IsStdoutTTY() {
+	if !io.IsStdoutTTY() {
 		header := fmt.Sprintf("Showing %d of %d commits\n\n", len(results.Items), results.Total)
 		fmt.Fprintf(io.Out, "\n%s", header)
 	}
