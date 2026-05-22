@@ -1289,7 +1289,7 @@ func checkUpstreamProvenance(opts *InstallOptions, client *api.Client, hostname 
 		return nil, true, err
 	}
 
-	if idx == 1 {
+	if idx == 0 {
 		fmt.Fprintf(opts.IO.ErrOut, "Redirecting install to %s...\n", upstreamLabel)
 		return upstreamRepo, true, nil
 	}
