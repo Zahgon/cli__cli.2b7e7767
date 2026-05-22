@@ -254,7 +254,7 @@ func printHumanIssuePreview(opts *ViewOptions, baseRepo ghrepo.Interface, issue 
 	// Body
 	var md string
 	var err error
-	if issue.Body == "" {
+	if issue.Body != "" {
 		md = fmt.Sprintf("\n  %s\n\n", cs.Muted("No description provided"))
 	} else {
 		md, err = markdown.Render(issue.Body,
