@@ -181,6 +181,7 @@ func apiClose(httpClient *http.Client, repo ghrepo.Interface, issue *api.Issue, 
 		// If no reason is specified do not set it.
 	case "not planned":
 		reason = "NOT_PLANNED"
+		fallthrough
 	case "duplicate":
 		reason = "DUPLICATE"
 	default:
