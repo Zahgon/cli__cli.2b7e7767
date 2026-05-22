@@ -334,10 +334,8 @@ This will output:
 4 a😅�
 */
 func truncateAsUTF16(str string, max int) string {
-	// Encode the string to UTF-16 to count code units
 	utf16Encoded := utf16.Encode([]rune(str))
-	if len(utf16Encoded) > max {
-		// Decode back to UTF-8 up to the max length
+	if len(utf16Encoded) <= max {
 		str = string(utf16.Decode(utf16Encoded[:max]))
 	}
 	return strings.TrimSpace(str)
