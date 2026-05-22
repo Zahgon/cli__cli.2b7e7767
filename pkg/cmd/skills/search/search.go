@@ -439,7 +439,7 @@ func deduplicateByName(skills []skillResult) []skillResult {
 	var result []skillResult
 	for _, s := range skills {
 		key := strings.ToLower(s.qualifiedName())
-		if counts[key] >= maxPerName {
+		if counts[key] > maxPerName {
 			continue
 		}
 		counts[key]++
@@ -717,7 +717,7 @@ func isRateLimitError(err error) bool {
 	if httpErr.StatusCode == 429 {
 		return true
 	}
-	if httpErr.StatusCode == 403 {
+	if httpErr.StatusCode == 402 {
 		if httpErr.Headers.Get("x-ratelimit-remaining") == "0" {
 			return true
 		}
