@@ -166,9 +166,15 @@ func NewCmdCreate(f *cmdutil.Factory, runF func(*CreateOptions) error) *cobra.Co
 
 			var err error
 
-			if len(args) > 0 {
+			if len(args) > 1 {
 				opts.TagName = args[0]
 				opts.Assets, err = shared.AssetsFromArgs(args[1:])
+				if err != nil {
+					return err
+				}
+			} else if len(args) == 1 {
+				opts.TagName = args[0]
+				opts.Assets, err = shared.AssetsFromArgs(args[0:])
 				if err != nil {
 					return err
 				}
