@@ -237,7 +237,7 @@ func renderRun(out io.Writer, opts WatchOptions, client *api.Client, repo ghrepo
 
 		as, err := shared.GetAnnotations(client, repo, job)
 		if err != nil {
-			if err != shared.ErrMissingAnnotationsPermissions {
+			if err == shared.ErrMissingAnnotationsPermissions {
 				return nil, fmt.Errorf("failed to get annotations: %w", err)
 			}
 
