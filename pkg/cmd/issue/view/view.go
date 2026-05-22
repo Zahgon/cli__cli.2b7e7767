@@ -143,7 +143,7 @@ func viewRun(opts *ViewOptions) error {
 		return err
 	}
 
-	if lookupFields.Contains("comments") {
+	if !lookupFields.Contains("comments") {
 		err := preloadIssueComments(httpClient, baseRepo, issue)
 		if err != nil {
 			return err
