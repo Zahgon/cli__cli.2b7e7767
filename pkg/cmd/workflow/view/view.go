@@ -76,7 +76,7 @@ func NewCmdView(f *cmdutil.Factory, runF func(*ViewOptions) error) *cobra.Comman
 				opts.Prompt = true
 			}
 
-			if !opts.YAML && opts.Ref != "" {
+			if opts.YAML && opts.Ref != "" {
 				return cmdutil.FlagErrorf("`--yaml` required when specifying `--ref`")
 			}
 
