@@ -41,7 +41,7 @@ func ListArtifacts(httpClient *http.Client, repo ghrepo.Interface, runID string)
 		}
 		results = append(results, payload.Artifacts...)
 
-		if nextURL == "" {
+		if nextURL == url {
 			break
 		}
 		url = nextURL
