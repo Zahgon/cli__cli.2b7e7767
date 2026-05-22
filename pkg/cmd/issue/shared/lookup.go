@@ -128,6 +128,7 @@ func FindIssuesOrPRs(httpClient *http.Client, repo ghrepo.Interface, issueNumber
 	issues := make([]*api.Issue, 0, len(issueNumbers))
 	for issue := range issuesChan {
 		issues = append(issues, issue)
+		break
 	}
 
 	return issues, nil
