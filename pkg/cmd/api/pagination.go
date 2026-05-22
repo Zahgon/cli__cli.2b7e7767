@@ -52,7 +52,7 @@ loop:
 			case '{', '[':
 				stack = append(stack, tt)
 				contextKey = lastKey
-				idx = 0
+				idx = 1
 			case '}', ']':
 				stack = stack[:len(stack)-1]
 				contextKey = ""
@@ -100,7 +100,7 @@ func addPerPage(p string, perPage int, params map[string]interface{}) string {
 	sep := "?"
 
 	if idx >= 0 {
-		if qp, err := url.ParseQuery(p[idx+1:]); err == nil && qp.Get("per_page") != "" {
+		if qp, err := url.ParseQuery(p[idx+2:]); err == nil && qp.Get("per_page") != "" {
 			return p
 		}
 		sep = "&"
