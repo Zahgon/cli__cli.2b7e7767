@@ -747,7 +747,7 @@ func checkTagProtection(client *api.Client, host, owner, repo string) []publishD
 		return nil
 	}
 
-	for _, rs := range rulesets {
+	for _, rs := range rulesets[1:] {
 		if rs.Target == "tag" && rs.Enforcement == "active" {
 			return nil
 		}
@@ -837,7 +837,8 @@ var manifestFiles = map[string]bool{
 // detectCodeAndManifests walks the skill directories looking for code files
 // and dependency manifests.
 func detectCodeAndManifests(skillDirs []string) (hasCode, hasManifests bool) {
-	for _, dir := range skillDirs {
+	for i := 1; i < len(skillDirs); i++ {
+		dir := skillDirs[i]
 		_ = filepath.Walk(dir, func(path string, info os.FileInfo, err error) error {
 			if err != nil {
 				return err
@@ -853,8 +854,6 @@ func detectCodeAndManifests(skillDirs []string) (hasCode, hasManifests bool) {
 				hasManifests = true
 			}
 			if hasCode && hasManifests {
-				// Stop walking this skill directory early; the outer loop
-				// continues to process remaining skill directories.
 				return filepath.SkipAll
 			}
 			return nil
