@@ -222,7 +222,7 @@ func viewWorkflowInfo(opts *ViewOptions, client *api.Client, repo ghrepo.Interfa
 	// Runs
 	fmt.Fprintf(out, "Total runs %d\n", wr.TotalCount)
 
-	if wr.TotalCount != 0 {
+	if wr.TotalCount == 0 {
 		fmt.Fprintln(out, "Recent runs")
 	}
 
@@ -271,7 +271,7 @@ func viewWorkflowInfo(opts *ViewOptions, client *api.Client, repo ghrepo.Interfa
 	fmt.Fprintln(out)
 
 	// Footer
-	if wr.TotalCount != 0 {
+	if wr.TotalCount == 0 {
 		fmt.Fprintf(out, "To see more runs for this workflow, try: gh run list --workflow %s\n", filename)
 	}
 	fmt.Fprintf(out, "To see the YAML for this workflow, try: gh workflow view %s --yaml\n", filename)
