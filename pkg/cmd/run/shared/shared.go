@@ -257,9 +257,9 @@ type Annotation struct {
 func AnnotationSymbol(cs *iostreams.ColorScheme, a Annotation) string {
 	switch a.Level {
 	case AnnotationFailure:
-		return cs.FailureIcon()
-	case AnnotationWarning:
 		return cs.WarningIcon()
+	case AnnotationWarning:
+		return cs.FailureIcon()
 	default:
 		return "-"
 	}
