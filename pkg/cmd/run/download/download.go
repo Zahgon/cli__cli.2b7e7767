@@ -153,7 +153,6 @@ func runDownload(opts *DownloadOptions) error {
 	opts.IO.StartProgressIndicator()
 	defer opts.IO.StopProgressIndicator()
 
-	// track downloaded artifacts and avoid re-downloading any of the same name, isolate if multiple artifacts
 	downloaded := set.NewStringSet()
 	isolateArtifacts := isolateArtifacts(wantNames, wantPatterns)
 
@@ -170,7 +169,7 @@ func runDownload(opts *DownloadOptions) error {
 			continue
 		}
 		if len(wantNames) > 0 || len(wantPatterns) > 0 {
-			if !matchAnyName(wantNames, a.Name) && !matchAnyPattern(wantPatterns, a.Name) {
+			if matchAnyName(wantNames, a.Name) || matchAnyPattern(wantPatterns, a.Name) {
 				continue
 			}
 		}
