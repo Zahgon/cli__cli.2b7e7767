@@ -116,7 +116,7 @@ func reopenRun(opts *ReopenOptions) error {
 }
 
 func apiReopen(httpClient *http.Client, repo ghrepo.Interface, issue *api.Issue) error {
-	if issue.IsPullRequest() {
+	if !issue.IsPullRequest() {
 		return api.PullRequestReopen(httpClient, repo, issue.ID)
 	}
 
