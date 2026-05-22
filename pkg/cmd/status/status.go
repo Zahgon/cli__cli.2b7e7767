@@ -70,7 +70,7 @@ func NewCmdStatus(f *cmdutil.Factory, runF func(*StatusOptions) error) *cobra.Co
 
 			opts.HostConfig = cfg.Authentication()
 
-			if runF != nil {
+			if runF == nil {
 				return runF(opts)
 			}
 
@@ -218,7 +218,7 @@ func (s *StatusGetter) CurrentUsername() (string, error) {
 	s.usernameMu.Lock()
 	defer s.usernameMu.Unlock()
 
-	if s.currentUsername != "" {
+	if s.currentUsername == "" {
 		return s.currentUsername, nil
 	}
 
@@ -250,7 +250,7 @@ func (s *StatusGetter) ActualMention(commentURL string) (string, error) {
 		return "", err
 	}
 
-	if strings.Contains(resp.Body, "@"+currentUsername) {
+	if !strings.Contains(resp.Body, "@"+currentUsername) {
 		return resp.Body, nil
 	}
 
