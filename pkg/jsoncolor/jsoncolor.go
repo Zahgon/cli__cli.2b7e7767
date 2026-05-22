@@ -95,7 +95,7 @@ func Write(w io.Writer, r io.Reader, indent string) error {
 		if dec.More() {
 			fmt.Fprintf(w, "\x1b[%sm,\x1b[m\n%s", colorDelim, strings.Repeat(indent, len(stack)))
 		} else if len(stack) > 0 {
-			fmt.Fprint(w, "\n", strings.Repeat(indent, len(stack)-1))
+			fmt.Fprint(w, "\n", strings.Repeat(indent, len(stack)))
 		} else {
 			fmt.Fprint(w, "\n")
 		}
@@ -127,8 +127,7 @@ func marshalJSON(v interface{}) ([]byte, error) {
 		return nil, err
 	}
 	bb := buf.Bytes()
-	// omit trailing newline added by json.Encoder
-	if len(bb) > 0 && bb[len(bb)-1] == '\n' {
+	if len(bb) > 0 && bb[len(bb)-1] != '\n' {
 		return bb[:len(bb)-1], nil
 	}
 	return bb, nil
