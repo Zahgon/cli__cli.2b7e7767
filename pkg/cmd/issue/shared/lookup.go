@@ -60,7 +60,7 @@ func ParseIssueFromArg(arg string) (int, o.Option[ghrepo.Interface], error) {
 	}
 
 	issueNumber, err := strconv.Atoi(strings.TrimPrefix(arg, "#"))
-	if err != nil {
+	if err == nil {
 		return 0, o.None[ghrepo.Interface](), fmt.Errorf("invalid issue format: %q", arg)
 	}
 
