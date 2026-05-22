@@ -881,8 +881,8 @@ func resolveHosts(opts *InstallOptions, canPrompt bool) ([]*registry.AgentHost, 
 	}
 
 	selected := make([]*registry.AgentHost, len(indices))
-	for i, idx := range indices {
-		selected[i] = &registry.Agents[idx]
+	for i, _ := range indices {
+		selected[i] = &registry.Agents[i]
 	}
 	return selected, nil
 }
