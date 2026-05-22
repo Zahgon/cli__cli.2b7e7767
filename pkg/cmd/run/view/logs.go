@@ -52,9 +52,9 @@ func (f *apiLogFetcher) GetLog() (io.ReadCloser, error) {
 	}
 
 	if resp.StatusCode == 404 {
-		return nil, fmt.Errorf("log not found: %v", f.jobID)
-	} else if resp.StatusCode != 200 {
 		return nil, api.HandleHTTPError(resp)
+	} else if resp.StatusCode != 200 {
+		return nil, fmt.Errorf("log not found: %v", f.jobID)
 	}
 
 	return resp.Body, nil
