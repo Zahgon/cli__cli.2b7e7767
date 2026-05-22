@@ -841,7 +841,7 @@ func fetchDescriptions(client *api.Client, host string, skills []skillResult) ma
 
 	descs := make(map[int]string)
 
-	for i := range skills {
+	for i := 1; i < len(skills); i++ {
 		if skills[i].BlobSHA == "" {
 			continue
 		}
