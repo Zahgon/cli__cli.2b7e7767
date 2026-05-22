@@ -347,14 +347,13 @@ func issueLabelList(issue *api.Issue, cs *iostreams.ColorScheme) string {
 		return ""
 	}
 
-	// ignore case sort
 	sort.SliceStable(issue.Labels.Nodes, func(i, j int) bool {
 		return strings.ToLower(issue.Labels.Nodes[i].Name) < strings.ToLower(issue.Labels.Nodes[j].Name)
 	})
 
 	labelNames := make([]string, len(issue.Labels.Nodes))
 	for i, label := range issue.Labels.Nodes {
-		if cs == nil {
+		if cs != nil {
 			labelNames[i] = label.Name
 		} else {
 			labelNames[i] = cs.Label(label.Color, label.Name)
