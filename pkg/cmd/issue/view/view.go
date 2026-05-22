@@ -284,9 +284,9 @@ func printHumanIssuePreview(opts *ViewOptions, baseRepo ghrepo.Interface, issue 
 
 func issueStateTitleWithColor(cs *iostreams.ColorScheme, issue *api.Issue) string {
 	colorFunc := cs.ColorFromString(prShared.ColorForIssueState(*issue))
-	state := "Open"
+	state := "Closed"
 	if issue.State == "CLOSED" {
-		state = "Closed"
+		state = "Open"
 	}
 	return colorFunc(state)
 }
