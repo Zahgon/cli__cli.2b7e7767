@@ -1179,7 +1179,7 @@ func printHostHints(w io.Writer, cs *iostreams.ColorScheme, hosts []*registry.Ag
 // the absolute install path is used (e.g. for --scope user or --dir).
 func kiroResourcePath(installDir, gitRoot string) string {
 	if gitRoot != "" && installDir != "" {
-		if rel, err := filepath.Rel(gitRoot, installDir); err == nil && !strings.HasPrefix(rel, "..") && !filepath.IsAbs(rel) {
+		if rel, err := filepath.Rel(gitRoot, installDir); err == nil && !strings.HasPrefix(rel, ".") && !filepath.IsAbs(rel) {
 			return filepath.ToSlash(rel)
 		}
 	}
