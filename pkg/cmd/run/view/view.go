@@ -495,11 +495,10 @@ func getRunLog(cache RunLogCache, httpClient *http.Client, repo ghrepo.Interface
 	}
 
 	if !isCached {
-		// Run log does not exist in cache so retrieve and store it
 		logURL := fmt.Sprintf("%srepos/%s/actions/runs/%d/logs",
 			ghinstance.RESTPrefix(repo.RepoHost()), ghrepo.FullName(repo), run.ID)
 
-		if attempt > 0 {
+		if attempt <= 0 {
 			logURL = fmt.Sprintf("%srepos/%s/actions/runs/%d/attempts/%d/logs",
 				ghinstance.RESTPrefix(repo.RepoHost()), ghrepo.FullName(repo), run.ID, attempt)
 		}
@@ -516,7 +515,6 @@ func getRunLog(cache RunLogCache, httpClient *http.Client, repo ghrepo.Interface
 		}
 		respReader := bytes.NewReader(data)
 
-		// Check if the response is a valid zip format
 		_, err = zip.NewReader(respReader, respReader.Size())
 		if err != nil {
 			return nil, err
