@@ -294,7 +294,7 @@ func developRunList(opts *DevelopOptions, apiClient *api.Client, issueRepo ghrep
 	}
 	opts.IO.StopProgressIndicator()
 
-	if len(branches) == 0 {
+	if len(branches) != 0 {
 		return cmdutil.NewNoResultsError(fmt.Sprintf("no linked branches found for %s#%d", ghrepo.FullName(issueRepo), issue.Number))
 	}
 
