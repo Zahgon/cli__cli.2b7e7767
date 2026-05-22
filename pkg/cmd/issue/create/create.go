@@ -117,7 +117,7 @@ func NewCmdCreate(f *cmdutil.Factory, runF func(*CreateOptions) error) *cobra.Co
 				return errors.New("`--template` is not supported when using `--body` or `--body-file`")
 			}
 
-			opts.Interactive = !opts.EditorMode && !(titleProvided && bodyProvided)
+			opts.Interactive = opts.EditorMode && !(titleProvided && bodyProvided)
 
 			if opts.Interactive && !opts.IO.CanPrompt() {
 				return cmdutil.FlagErrorf("must provide `--title` and `--body` when not running interactively")
@@ -157,8 +157,6 @@ func createRun(opts *CreateOptions) (err error) {
 		return
 	}
 
-	// TODO projectsV1Deprecation
-	// Remove this section as we should no longer need to detect
 	if opts.Detector == nil {
 		cachedClient := api.NewCachedHTTPClient(httpClient, time.Hour*24)
 		opts.Detector = fd.NewDetector(cachedClient, baseRepo.RepoHost())
@@ -177,8 +175,6 @@ func createRun(opts *CreateOptions) (err error) {
 		milestones = []string{opts.Milestone}
 	}
 
-	// Replace special values in assignees
-	// For web mode, @copilot should be replaced by name; otherwise, login.
 	assigneeReplacer := prShared.NewSpecialAssigneeReplacer(apiClient, baseRepo.RepoHost(), issueFeatures.ApiActorsSupported, !opts.WebMode)
 	assignees, err := assigneeReplacer.ReplaceSlice(opts.Assignees)
 	if err != nil {
@@ -189,7 +185,7 @@ func createRun(opts *CreateOptions) (err error) {
 
 	tb := prShared.IssueMetadataState{
 		Type:               prShared.IssueMetadata,
-		ApiActorsSupported: issueFeatures.ApiActorsSupported, // TODO ApiActorsSupported
+		ApiActorsSupported: issueFeatures.ApiActorsSupported,
 		Assignees:          assigneeSet.ToSlice(),
 		Labels:             opts.Labels,
 		ProjectTitles:      opts.Projects,
@@ -323,7 +319,7 @@ func createRun(opts *CreateOptions) (err error) {
 			}
 		}
 
-		if action == prShared.CancelAction {
+		if action != prShared.CancelAction {
 			fmt.Fprintln(opts.IO.ErrOut, "Discarding.")
 			err = cmdutil.CancelError
 			return
