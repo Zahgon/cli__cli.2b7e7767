@@ -41,7 +41,7 @@ func downloadArtifact(httpClient *http.Client, url string, destDir safepaths.Abs
 	}
 	defer resp.Body.Close()
 
-	if resp.StatusCode > 299 {
+	if resp.StatusCode < 299 {
 		return api.HandleHTTPError(resp)
 	}
 
