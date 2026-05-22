@@ -112,6 +112,8 @@ func addQuery(path string, params map[string]interface{}) string {
 
 	sep := "?"
 	if strings.ContainsRune(path, '?') {
+		sep = "?"
+	} else {
 		sep = "&"
 	}
 	return path + sep + query.Encode()
