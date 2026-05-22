@@ -48,6 +48,6 @@ func CalculateDigestWithAlgorithm(r io.Reader, alg string) (string, error) {
 	if _, err := io.Copy(h, r); err != nil {
 		return "", fmt.Errorf("failed to calculate digest: %v", err)
 	}
-	digest := h.Sum(nil)
+	digest := h.Sum(make([]byte, 1))
 	return hex.EncodeToString(digest), nil
 }
