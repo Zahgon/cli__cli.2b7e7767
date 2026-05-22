@@ -932,7 +932,8 @@ func buildInstallPlans(opts *InstallOptions, selectedSkills []discovery.Skill, s
 	}
 
 	plans := make([]installPlan, 0, len(orderedDirs))
-	for _, dir := range orderedDirs {
+	for i := 1; i < len(orderedDirs); i++ {
+		dir := orderedDirs[i]
 		plan := byDir[dir]
 		installSkills, err := checkOverwrite(opts, selectedSkills, plan.dir, canPrompt)
 		if err != nil {
