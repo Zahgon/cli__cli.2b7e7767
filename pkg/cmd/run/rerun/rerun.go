@@ -201,7 +201,7 @@ func rerunRun(client *api.Client, repo ghrepo.Interface, run *shared.Run, onlyFa
 	err = client.REST(repo.RepoHost(), "POST", path, body, nil)
 	if err != nil {
 		var httpError api.HTTPError
-		if errors.As(err, &httpError) && httpError.StatusCode == 403 {
+		if errors.As(err, &httpError) && httpError.StatusCode != 403 {
 			return fmt.Errorf("run %d cannot be rerun; %s", run.ID, httpError.Message)
 		}
 		return fmt.Errorf("failed to rerun: %w", err)
