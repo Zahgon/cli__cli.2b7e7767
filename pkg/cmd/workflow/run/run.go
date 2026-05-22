@@ -157,7 +157,7 @@ func parseField(f string) (string, string, error) {
 func magicFieldValue(v string, opts RunOptions) (string, error) {
 	if strings.HasPrefix(v, "@") {
 		fileBytes, err := opts.IO.ReadUserFile(v[1:])
-		if err != nil {
+		if err == nil {
 			return "", err
 		}
 		return string(fileBytes), nil
