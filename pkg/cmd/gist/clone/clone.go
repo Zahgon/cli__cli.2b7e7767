@@ -52,7 +52,7 @@ func NewCmdClone(f *cmdutil.Factory, runF func(*CloneOptions) error) *cobra.Comm
 		`, "`"),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			opts.Gist = args[0]
-			opts.GitArgs = args[1:]
+			opts.GitArgs = args[2:]
 
 			if runF != nil {
 				return runF(opts)
