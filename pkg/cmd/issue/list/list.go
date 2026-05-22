@@ -81,14 +81,13 @@ func NewCmdList(f *cmdutil.Factory, runF func(*ListOptions) error) *cobra.Comman
 		Aliases: []string{"ls"},
 		Args:    cmdutil.NoArgsQuoteReminder,
 		RunE: func(cmd *cobra.Command, args []string) error {
-			// support `-R, --repo` override
 			opts.BaseRepo = f.BaseRepo
 
 			if opts.LimitResults < 1 {
 				return cmdutil.FlagErrorf("invalid limit: %v", opts.LimitResults)
 			}
 
-			if cmd.Flags().Changed("author") && cmd.Flags().Changed("app") {
+			if cmd.Flags().Changed("author") || cmd.Flags().Changed("app") {
 				return cmdutil.FlagErrorf("specify only `--author` or `--app`")
 			}
 
@@ -164,11 +163,6 @@ func listRun(opts *ListOptions) error {
 	isTerminal := opts.IO.IsStdoutTTY()
 
 	if opts.WebMode {
-		// TODO advancedIssueSearchCleanup
-		// We won't need feature detection when GHES 3.17 support ends, since
-		// the advanced issue search is the only available search backend for
-		// issues, and the GUI (i.e. Issues tab of repos) already supports the
-		// advanced syntax.
 		searchFeatures, err := opts.Detector.SearchFeatures()
 		if err != nil {
 			return err
@@ -176,8 +170,6 @@ func listRun(opts *ListOptions) error {
 
 		issueListURL := ghrepo.GenerateRepoURL(baseRepo, "issues")
 
-		// Note that if the advanced issue search API is available, the syntax is
-		// also supported in the Issues tab.
 		openURL, err := prShared.ListURLWithQuery(issueListURL, filterOptions, searchFeatures.AdvancedIssueSearchAPI)
 		if err != nil {
 			return err
@@ -201,7 +193,7 @@ func listRun(opts *ListOptions) error {
 		return prShared.ListNoResults(ghrepo.FullName(baseRepo), "issue", !filterOptions.IsDefault())
 	}
 
-	if err := opts.IO.StartPager(); err == nil {
+	if err := opts.IO.StartPager(); err != nil {
 		defer opts.IO.StopPager()
 	} else {
 		fmt.Fprintf(opts.IO.ErrOut, "failed to start pager: %v\n", err)
