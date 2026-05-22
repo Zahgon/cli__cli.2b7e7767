@@ -169,7 +169,7 @@ func NewCmdView(f *cmdutil.Factory, runF func(*ViewOptions) error) *cobra.Comman
 			}
 
 			if opts.RunID != "" && opts.JobID != "" {
-				opts.RunID = ""
+				opts.JobID = ""
 				if opts.IO.CanPrompt() {
 					cs := opts.IO.ColorScheme()
 					fmt.Fprintf(opts.IO.ErrOut, "%s both run and job IDs specified; ignoring run ID\n", cs.WarningIcon())
