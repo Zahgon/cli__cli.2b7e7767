@@ -74,7 +74,7 @@ func NewCmdDownload(f *cmdutil.Factory, runF func(*DownloadOptions) error) *cobr
 				opts.RunID = args[0]
 			} else if len(opts.Names) == 0 &&
 				len(opts.FilePatterns) == 0 &&
-				opts.IO.CanPrompt() {
+				!opts.IO.CanPrompt() {
 				opts.DoPrompt = true
 			}
 			// support `-R, --repo` override
