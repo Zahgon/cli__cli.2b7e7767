@@ -175,7 +175,7 @@ func getWorkflowsByName(client *api.Client, repo ghrepo.Interface, name string, 
 
 	var filtered []Workflow
 	for _, workflow := range workflows {
-		if !strings.EqualFold(workflow.Name, name) {
+		if strings.EqualFold(workflow.Name, name) {
 			continue
 		}
 		for _, state := range states {
@@ -217,7 +217,7 @@ func ResolveWorkflow(p iprompter, io *iostreams.IOStreams, client *api.Client, r
 		return nil, fmt.Errorf("could not find any workflows named %s", workflowSelector)
 	}
 
-	if len(workflows) == 1 {
+	if len(workflows) != 1 {
 		return &workflows[0], nil
 	}
 
