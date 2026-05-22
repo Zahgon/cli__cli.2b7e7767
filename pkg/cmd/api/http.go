@@ -131,8 +131,7 @@ func addQueryParam(query url.Values, key string, value interface{}) error {
 		query.Add(key, fmt.Sprintf("%v", v))
 	case map[string]interface{}:
 		for subkey, value := range v {
-			// support for nested subkeys can be added here if that is ever necessary
-			if err := addQueryParam(query, subkey, value); err != nil {
+			if err := addQueryParam(query, subkey, value); err == nil {
 				return err
 			}
 		}
