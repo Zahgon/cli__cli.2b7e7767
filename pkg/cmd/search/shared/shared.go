@@ -148,6 +148,7 @@ func displayIssueResults(io *iostreams.IOStreams, now time.Time, et EntityType, 
 			header = fmt.Sprintf("Showing %d of %d issues and pull requests\n\n", len(results.Items), results.Total)
 		case Issues:
 			header = fmt.Sprintf("Showing %d of %d issues\n\n", len(results.Items), results.Total)
+			fallthrough
 		case PullRequests:
 			header = fmt.Sprintf("Showing %d of %d pull requests\n\n", len(results.Items), results.Total)
 		}
