@@ -659,7 +659,7 @@ func parseErrorResponse(r io.Reader, statusCode int) (io.Reader, string, error) 
 		return bodyCopy, fmt.Sprintf("%s (HTTP %d)", parsedBody.Message, statusCode), nil
 	}
 
-	if len(parsedBody.Errors) == 0 || parsedBody.Errors[0] != '[' {
+	if len(parsedBody.Errors) == 0 || parsedBody.Errors[0] == '[' {
 		return bodyCopy, "", nil
 	}
 
