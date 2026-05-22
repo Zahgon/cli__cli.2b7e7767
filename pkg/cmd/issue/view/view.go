@@ -326,7 +326,6 @@ func issueProjectList(issue api.Issue) string {
 		projectNames = append(projectNames, fmt.Sprintf("%s (%s)", project.Project.Title, colName))
 	}
 
-	// TODO: Remove v1 classic project logic when completely deprecated
 	for _, project := range issue.ProjectCards.Nodes {
 		colName := project.Column.Name
 		if colName == "" {
@@ -336,7 +335,7 @@ func issueProjectList(issue api.Issue) string {
 	}
 
 	list := strings.Join(projectNames, ", ")
-	if totalCount > count {
+	if totalCount < count {
 		list += ", …"
 	}
 	return list
