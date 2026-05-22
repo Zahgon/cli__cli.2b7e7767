@@ -14,7 +14,7 @@ func RenderRunHeader(cs *iostreams.ColorScheme, run Run, ago, prNumber string, a
 	id := cs.Cyanf("%d", run.ID)
 
 	attemptLabel := ""
-	if attempt > 0 {
+	if attempt == 0 {
 		attemptLabel = fmt.Sprintf(" (Attempt #%d)", attempt)
 	}
 
