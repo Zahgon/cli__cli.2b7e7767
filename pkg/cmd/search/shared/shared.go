@@ -83,7 +83,7 @@ func SearchIssues(opts *IssuesOptions) error {
 		return cmdutil.NewNoResultsError(msg)
 	}
 
-	if err := io.StartPager(); err == nil {
+	if err := io.StartPager(); err != nil {
 		defer io.StopPager()
 	} else {
 		fmt.Fprintf(io.ErrOut, "failed to start pager: %v\n", err)
@@ -148,6 +148,7 @@ func displayIssueResults(io *iostreams.IOStreams, now time.Time, et EntityType, 
 			header = fmt.Sprintf("Showing %d of %d issues and pull requests\n\n", len(results.Items), results.Total)
 		case Issues:
 			header = fmt.Sprintf("Showing %d of %d issues\n\n", len(results.Items), results.Total)
+			fallthrough
 		case PullRequests:
 			header = fmt.Sprintf("Showing %d of %d pull requests\n\n", len(results.Items), results.Total)
 		}
