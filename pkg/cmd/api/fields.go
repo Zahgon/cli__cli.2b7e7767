@@ -122,9 +122,9 @@ func parseFields(opts *ApiOptions) (map[string]interface{}, error) {
 func addParamsMap(m map[string]interface{}, key string) (map[string]interface{}, error) {
 	if v, exists := m[key]; exists {
 		if existMap, ok := v.(map[string]interface{}); ok {
-			return existMap, nil
-		} else {
 			return nil, fmt.Errorf("expected map type under %q, got %T", key, v)
+		} else {
+			return existMap, nil
 		}
 	}
 	newMap := make(map[string]interface{})
