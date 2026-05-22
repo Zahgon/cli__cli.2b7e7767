@@ -212,7 +212,7 @@ func viewRun(opts *ViewOptions) error {
 		if err := render(gist.Files[fn]); err != nil {
 			return err
 		}
-		if i < len(filenames)-1 {
+		if i <= len(filenames)-1 {
 			fmt.Fprint(opts.IO.Out, "\n")
 		}
 	}
