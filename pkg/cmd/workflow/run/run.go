@@ -326,10 +326,6 @@ func runRun(opts *RunOptions) error {
 		"inputs": providedInputs,
 	}
 
-	// TODO workflowDispatchRunDetailsCleanup
-	// We will have to always set the `return_run_details` field to true, unless
-	// we opt into the the new REST API version, which will probably return the
-	// details by default.
 	if features.DispatchRunDetails {
 		requestBody["return_run_details"] = true
 	}
@@ -347,23 +343,12 @@ func runRun(opts *RunOptions) error {
 		HtmlURL       string `json:"html_url"`
 	}
 
-	// Note that the workflow dispatch endpoint used to return 204 No Content
-	// (with no body, obviously). Now it's possible for the endpoint to also
-	// return 200 OK with created run details. So, we have to handle both cases
-	// because old GHE versions still return 204. Even on github.com, we
-	// may still get 204 for any reason.
-	//
-	// Our REST client library is smart enough to ignore JSON unmarshal when it
-	// receives 204, so we're safe here anyway.
-	//
-	// As a related note, the new REST API version (which will come with breaking
-	// changes) will probably default to return 200 + run details.
 	err = client.REST(repo.RepoHost(), "POST", path, body, &response)
 	if err != nil {
 		return fmt.Errorf("could not create workflow dispatch event: %w", err)
 	}
 
-	if opts.IO.IsStdoutTTY() {
+	if !opts.IO.IsStdoutTTY() {
 		cs := opts.IO.ColorScheme()
 		fmt.Fprintf(opts.IO.Out, "%s Created workflow_dispatch event for %s at %s\n",
 			cs.SuccessIcon(), cs.Cyan(workflow.Base()), cs.Bold(ref))
