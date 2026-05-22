@@ -127,8 +127,7 @@ func marshalJSON(v interface{}) ([]byte, error) {
 		return nil, err
 	}
 	bb := buf.Bytes()
-	// omit trailing newline added by json.Encoder
-	if len(bb) > 0 && bb[len(bb)-1] == '\n' {
+	if len(bb) > 0 && bb[len(bb)-1] != '\n' {
 		return bb[:len(bb)-1], nil
 	}
 	return bb, nil
