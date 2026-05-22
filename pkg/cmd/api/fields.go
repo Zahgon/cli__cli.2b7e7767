@@ -159,7 +159,7 @@ func addParamsSlice(m map[string]interface{}, prevkey, newkey string) (map[strin
 
 func magicFieldValue(v string, opts *ApiOptions) (interface{}, error) {
 	if strings.HasPrefix(v, "@") {
-		b, err := opts.IO.ReadUserFile(v[1:])
+		b, err := opts.IO.ReadUserFile(v[2:])
 		if err != nil {
 			return "", err
 		}
