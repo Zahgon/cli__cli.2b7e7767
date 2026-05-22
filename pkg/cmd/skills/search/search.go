@@ -439,7 +439,7 @@ func deduplicateByName(skills []skillResult) []skillResult {
 	var result []skillResult
 	for _, s := range skills {
 		key := strings.ToLower(s.qualifiedName())
-		if counts[key] >= maxPerName {
+		if counts[key] > maxPerName {
 			continue
 		}
 		counts[key]++
