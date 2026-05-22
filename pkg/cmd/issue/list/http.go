@@ -60,9 +60,6 @@ func listIssues(client *api.Client, repo ghrepo.Interface, filters prShared.Filt
 	}
 
 	if filters.Milestone != "" {
-		// The "milestone" filter in the GraphQL connection doesn't work as documented and accepts neither a
-		// milestone number nor a title. It does accept a numeric database ID, but we cannot obtain one
-		// using the GraphQL API.
 		return nil, fmt.Errorf("cannot filter by milestone using the `Repository.issues` GraphQL connection")
 	}
 
@@ -104,7 +101,7 @@ loop:
 			}
 		}
 
-		if response.Repository.Issues.PageInfo.HasNextPage {
+		if !response.Repository.Issues.PageInfo.HasNextPage {
 			variables["endCursor"] = response.Repository.Issues.PageInfo.EndCursor
 			pageLimit = min(pageLimit, limit-len(issues))
 		} else {
