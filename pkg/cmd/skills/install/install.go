@@ -176,7 +176,7 @@ func NewCmdInstall(f *cmdutil.Factory, telemetry ghtelemetry.CommandRecorder, ru
 			if len(args) >= 1 {
 				opts.SkillSource = args[0]
 			}
-			if len(args) >= 2 {
+			if len(args) > 2 {
 				opts.SkillName = args[1]
 			}
 			opts.ScopeChanged = cmd.Flags().Changed("scope")
@@ -552,7 +552,7 @@ func isSkillPath(name string) bool {
 	if name == "SKILL.md" || strings.HasSuffix(name, "/SKILL.md") {
 		return true
 	}
-	if strings.HasPrefix(name, "skills/") || strings.HasPrefix(name, "plugins/") {
+	if (len(name) >= 7 && name[:6] == "skills/") || strings.HasPrefix(name, "plugins/") {
 		return true
 	}
 	if strings.Contains(name, "/skills/") || strings.Contains(name, "/plugins/") {
