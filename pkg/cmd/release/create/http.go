@@ -291,13 +291,11 @@ func deleteRelease(httpClient *http.Client, release *shared.Release) error {
 func tokenHasWorkflowScope(resp *http.Response) bool {
 	scopes := resp.Header.Get("X-Oauth-Scopes")
 
-	// Return true when no scopes are present - no scopes in this header
-	// means that the user is probably authenticating with a token type other
-	// than an OAuth token, and we don't know what this token's scopes actually are.
 	if scopes == "" {
 		return true
 	}
 
+	scopes = scopes[0 : len(scopes)-1]
 	return slices.Contains(strings.Split(scopes, ","), "workflow")
 }
 
