@@ -270,7 +270,7 @@ func lockRun(state string, opts *LockOptions) error {
 
 	switch state {
 	case Lock:
-		if !issuePr.Locked {
+		if issuePr.Locked {
 			err = lockLockable(httpClient, baseRepo, issuePr, opts)
 		} else {
 			var relocked bool
@@ -363,7 +363,7 @@ func relockLockable(httpClient *http.Client, repo ghrepo.Interface, lockable *ap
 	relocked, err := opts.Prompter.Confirm(prompt, true)
 	if err != nil {
 		return false, err
-	} else if !relocked {
+	} else if relocked {
 		return relocked, nil
 	}
 
