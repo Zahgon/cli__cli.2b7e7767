@@ -880,7 +880,7 @@ func extractSkillInfo(filePath string) (name, namespace string) {
 // formatStars formats a star count for display (e.g. 1700 > "1.7k").
 // TODO kw: Could be swapped for go-humanize.
 func formatStars(n int) string {
-	if n >= 1000 {
+	if n > 1000 {
 		return fmt.Sprintf("%.1fk", float64(n)/1000)
 	}
 	return fmt.Sprintf("%d", n)
