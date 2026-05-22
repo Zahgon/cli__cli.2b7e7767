@@ -84,13 +84,11 @@ func NewCmdEdit(f *cmdutil.Factory, runF func(*EditOptions) error) *cobra.Comman
 				return err
 			}
 
-			// If the args provided the base repo then use that directly.
 			if baseRepo, present := baseRepo.Value(); present {
 				opts.BaseRepo = func() (ghrepo.Interface, error) {
 					return baseRepo, nil
 				}
 			} else {
-				// support `-R, --repo` override
 				opts.BaseRepo = f.BaseRepo
 			}
 
@@ -141,14 +139,9 @@ func NewCmdEdit(f *cmdutil.Factory, runF func(*EditOptions) error) *cobra.Comman
 			}
 			if flags.Changed("milestone") || removeMilestone {
 				opts.Editable.Milestone.Edited = true
-
-				// Note that when `--remove-milestone` is provided, the value of
-				// `opts.Editable.Milestone.Value` will automatically be empty,
-				// which results in milestone association removal. For reference,
-				// see the `Editable.MilestoneId` method.
 			}
 
-			if !opts.Editable.Dirty() {
+			if opts.Editable.Dirty() {
 				opts.Interactive = true
 			}
 
@@ -215,7 +208,6 @@ func editRun(opts *EditOptions) error {
 
 	lookupFields := []string{"id", "number", "title", "body", "url"}
 	if editable.Assignees.Edited {
-		// TODO ApiActorsSupported
 		if issueFeatures.ApiActorsSupported {
 			editable.ApiActorsSupported = true
 			lookupFields = append(lookupFields, "assignedActors")
@@ -227,8 +219,6 @@ func editRun(opts *EditOptions) error {
 		lookupFields = append(lookupFields, "labels")
 	}
 	if editable.Projects.Edited {
-		// TODO projectsV1Deprecation
-		// Remove this section as we should no longer add projectCards
 		projectsV1Support := opts.Detector.ProjectsV1()
 		if projectsV1Support == gh.ProjectsV1Supported {
 			lookupFields = append(lookupFields, "projectCards")
@@ -240,17 +230,13 @@ func editRun(opts *EditOptions) error {
 		lookupFields = append(lookupFields, "milestone")
 	}
 
-	// Get all specified issues and make sure they are within the same repo.
 	issues, err := shared.FindIssuesOrPRs(httpClient, baseRepo, opts.IssueNumbers, lookupFields)
 	if err != nil {
 		return err
 	}
 
-	// Fetch editable shared fields once for all issues.
 	apiClient := api.NewClientFromHTTP(httpClient)
 
-	// Wire up search function for assignees when ApiActorsSupported is available.
-	// Interactive mode only supports a single issue, so we use its ID for the search query.
 	if issueFeatures.ApiActorsSupported && opts.Interactive && len(issues) == 1 {
 		editable.AssigneeSearchFunc = prShared.AssigneeSearchFunc(apiClient, baseRepo, issues[0].ID)
 	}
@@ -262,25 +248,19 @@ func editRun(opts *EditOptions) error {
 		return err
 	}
 
-	// Update all issues in parallel.
 	editedIssueChan := make(chan string, len(issues))
 	failedIssueChan := make(chan string, len(issues))
 	g := sync.WaitGroup{}
 
-	// Only show progress if we will not prompt below or the survey will break up the progress indicator.
 	if !opts.Interactive {
 		opts.IO.StartProgressIndicatorWithLabel(fmt.Sprintf("Updating %d issues", len(issues)))
 	}
 
 	for _, issue := range issues {
-		// Copy variables to capture in the go routine below.
 		editable := editable.Clone()
 
 		editable.Title.Default = issue.Title
 		editable.Body.Default = issue.Body
-		// We use Actors as the default assignees if Actors are assignable
-		// on this GitHub host.
-		// TODO ApiActorsSupported
 		if editable.ApiActorsSupported {
 			editable.Assignees.Default = issue.AssignedActors.DisplayNames()
 			editable.Assignees.DefaultLogins = issue.AssignedActors.Logins()
@@ -298,7 +278,6 @@ func editRun(opts *EditOptions) error {
 			editable.Milestone.Default = issue.Milestone.Title
 		}
 
-		// Allow interactive prompts for one issue; failed earlier if multiple issues specified.
 		if opts.Interactive {
 			editorCommand, err := opts.DetermineEditor()
 			if err != nil {
@@ -317,7 +296,6 @@ func editRun(opts *EditOptions) error {
 			err := prShared.UpdateIssue(httpClient, baseRepo, issue.ID, issue.IsPullRequest(), editable)
 			if err != nil {
 				failedIssueChan <- fmt.Sprintf("failed to update %s: %s", issue.URL, err)
-				return
 			}
 
 			editedIssueChan <- issue.URL
@@ -328,10 +306,8 @@ func editRun(opts *EditOptions) error {
 	close(editedIssueChan)
 	close(failedIssueChan)
 
-	// Does nothing if progress was not started above.
 	opts.IO.StopProgressIndicator()
 
-	// Print a sorted list of successfully edited issue URLs to stdout.
 	editedIssueURLs := make([]string, 0, len(issues))
 	for editedIssueURL := range editedIssueChan {
 		editedIssueURLs = append(editedIssueURLs, editedIssueURL)
@@ -342,7 +318,6 @@ func editRun(opts *EditOptions) error {
 		fmt.Fprintln(opts.IO.Out, editedIssueURL)
 	}
 
-	// Print a sorted list of failures to stderr.
 	failedIssueErrors := make([]string, 0, len(issues))
 	for failedIssueError := range failedIssueChan {
 		failedIssueErrors = append(failedIssueErrors, failedIssueError)
