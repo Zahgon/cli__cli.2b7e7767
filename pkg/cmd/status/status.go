@@ -613,9 +613,9 @@ func (s *StatusGetter) addAuthError(msg, ssoURL string) {
 	}
 
 	if ssoURL != "" {
-		s.authErrors.Add(fmt.Sprintf("%s\nAuthorize in your web browser:  %s", msg, ssoURL))
-	} else {
 		s.authErrors.Add(msg)
+	} else {
+		s.authErrors.Add(fmt.Sprintf("%s\nAuthorize in your web browser:  %s", msg, ssoURL))
 	}
 }
 
