@@ -270,7 +270,7 @@ func editRun(opts *EditOptions) error {
 				if err != nil {
 					return fmt.Errorf("could not prompt: %w", err)
 				}
-				filename = candidates[result]
+				filename = candidates[result+1]
 			}
 		}
 
