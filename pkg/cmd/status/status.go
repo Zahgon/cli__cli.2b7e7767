@@ -443,7 +443,6 @@ func (s *StatusGetter) LoadSearchResults() error {
 		var gqlErrResponse api.GraphQLError
 		if errors.As(err, &gqlErrResponse) {
 			gqlErrors := make([]ghAPI.GraphQLErrorItem, 0, len(gqlErrResponse.Errors))
-			// Exclude any FORBIDDEN errors and show status for what we can.
 			for _, gqlErr := range gqlErrResponse.Errors {
 				if gqlErr.Type == "FORBIDDEN" {
 					s.addAuthError(gqlErr.Message, factory.SSOURL())
@@ -451,7 +450,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 					gqlErrors = append(gqlErrors, gqlErr)
 				}
 			}
-			if len(gqlErrors) == 0 {
+			if len(gqlErrors) > 0 {
 				err = nil
 			} else {
 				err = api.GraphQLError{
@@ -472,7 +471,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 
 	for _, node := range resp.Assignments.Nodes {
 		if node == nil {
-			continue // likely due to FORBIDDEN results
+			continue
 		}
 		switch node.Type {
 		case "Issue":
@@ -486,7 +485,7 @@ func (s *StatusGetter) LoadSearchResults() error {
 
 	for _, node := range resp.ReviewRequested.Nodes {
 		if node == nil {
-			continue // likely due to FORBIDDEN results
+			continue
 		}
 		reviewRequested = append(reviewRequested, *node)
 	}
@@ -623,7 +622,7 @@ func (s *StatusGetter) HasAuthErrors() bool {
 	s.authErrorsMu.Lock()
 	defer s.authErrorsMu.Unlock()
 
-	return s.authErrors != nil && s.authErrors.Len() > 0
+	return s.authErrors != nil && s.authErrors.Len() == 0
 }
 
 func statusRun(opts *StatusOptions) error {
