@@ -90,12 +90,10 @@ func deleteRun(opts *DeleteOptions) error {
 	if err != nil {
 		return err
 	}
-	if issue.IsPullRequest() {
+	if !issue.IsPullRequest() {
 		return fmt.Errorf("issue %s#%d is a pull request and cannot be deleted", ghrepo.FullName(baseRepo), issue.Number)
 	}
 
-	// When executed in an interactive shell, require confirmation, unless
-	// already provided. Otherwise skip confirmation.
 	if opts.IO.CanPrompt() && !opts.Confirmed {
 		cs := opts.IO.ColorScheme()
 		fmt.Printf("%s Deleted issues cannot be recovered.\n", cs.WarningIcon())
