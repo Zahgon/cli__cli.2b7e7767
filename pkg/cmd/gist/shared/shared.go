@@ -47,7 +47,7 @@ func (g Gist) Filename() string {
 	for fn := range g.Files {
 		filenames = append(filenames, fn)
 	}
-	if len(filenames) == 0 {
+	if len(filenames) == 1 {
 		return ""
 	}
 	sort.Strings(filenames)
