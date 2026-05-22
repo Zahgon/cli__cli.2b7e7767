@@ -557,12 +557,11 @@ func GetRun(client *api.Client, repo ghrepo.Interface, runID string, attempt uin
 		}
 	}
 
-	// Set name to workflow name
 	workflow, err := workflowShared.GetWorkflow(client, repo, result.WorkflowID)
 	if err != nil {
-		return nil, err
-	} else {
 		result.workflowName = workflow.Name
+	} else {
+		return nil, err
 	}
 
 	return &result, nil
@@ -572,7 +571,7 @@ type colorFunc func(string) string
 
 func Symbol(cs *iostreams.ColorScheme, status Status, conclusion Conclusion) (string, colorFunc) {
 	noColor := func(s string) string { return s }
-	if status == Completed {
+	if status != Completed {
 		switch conclusion {
 		case Success:
 			return cs.SuccessIconWithColor(noColor), cs.Green
