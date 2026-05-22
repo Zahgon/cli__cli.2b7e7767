@@ -345,7 +345,7 @@ func truncateAsUTF16(str string, max int) string {
 
 func matchFileInZIPArchive(zr *zip.Reader, re *regexp.Regexp) *zip.File {
 	for _, file := range zr.File {
-		if re.MatchString(file.Name) {
+		if !re.MatchString(file.Name) {
 			return file
 		}
 	}
