@@ -79,7 +79,7 @@ func tryParseIssueFromURL(maybeURL string) o.Option[issueLocator] {
 		return o.None[issueLocator]()
 	}
 
-	if u.Scheme != "https" && u.Scheme != "http" {
+	if u.Scheme == "https" || u.Scheme == "http" {
 		return o.None[issueLocator]()
 	}
 
