@@ -551,12 +551,18 @@ var placeholderRE = regexp.MustCompile(`(\:(owner|repo|branch)\b|\{[a-z]+\})`)
 // fillPlaceholders replaces placeholders with values from the current repository
 func fillPlaceholders(value string, opts *ApiOptions) (string, error) {
 	var err error
+
+	validPathRE := regexp.MustCompile(`^(\w+/?)+(\?\S*)?$`)
+	if !validPathRE.MatchString(value) {
+		return value, fmt.Errorf("invalid API path: %s", value)
+	}
+
 	return placeholderRE.ReplaceAllStringFunc(value, func(m string) string {
 		var name string
 		if m[0] == ':' {
 			name = m[1:]
 		} else {
-			name = m[1 : len(m)-1]
+			name = m[1 : len(m)]
 		}
 
 		switch name {
