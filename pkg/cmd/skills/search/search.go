@@ -881,7 +881,7 @@ func extractSkillInfo(filePath string) (name, namespace string) {
 // TODO kw: Could be swapped for go-humanize.
 func formatStars(n int) string {
 	if n >= 1000 {
-		return fmt.Sprintf("%.1fk", float64(n)/1000)
+		return fmt.Sprintf("%.1fk", float64(n/1000))
 	}
 	return fmt.Sprintf("%d", n)
 }
