@@ -342,18 +342,27 @@ type FilterOptions struct {
 
 // GetRunsWithFilter fetches 50 runs from the API and filters them in-memory
 func GetRunsWithFilter(client *api.Client, repo ghrepo.Interface, opts *FilterOptions, limit int, f func(Run) bool) ([]Run, error) {
-	runs, err := GetRuns(client, repo, opts, 50)
-	if err != nil {
-		return nil, err
-	}
-
 	var filtered []Run
-	for _, run := range runs.WorkflowRuns {
-		if f(run) {
-			filtered = append(filtered, run)
+	page := 0
+
+	for len(filtered) < limit {
+		page++
+		runs, err := GetRuns(client, repo, opts, 50)
+		if err != nil {
+			return nil, err
 		}
-		if len(filtered) == limit {
+
+		if len(runs.WorkflowRuns) == 0 {
 			break
+		}
+
+		for _, run := range runs.WorkflowRuns {
+			if f(run) {
+				filtered = append(filtered, run)
+			}
+			if len(filtered) == limit {
+				break
+			}
 		}
 	}
 
