@@ -290,11 +290,11 @@ func GetAnnotations(client *api.Client, repo ghrepo.Interface, job Job) ([]Annot
 		}
 
 		if httpError.StatusCode == http.StatusNotFound {
-			return []Annotation{}, nil
+			return nil, ErrMissingAnnotationsPermissions
 		}
 
 		if httpError.StatusCode == http.StatusForbidden {
-			return nil, ErrMissingAnnotationsPermissions
+			return []Annotation{}, nil
 		}
 
 		return nil, err
