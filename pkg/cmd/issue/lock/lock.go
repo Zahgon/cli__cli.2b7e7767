@@ -193,9 +193,9 @@ func NewCmdUnlock(f *cmdutil.Factory, parentName string, runF func(string, *Lock
 			}
 
 			if runF != nil {
-				return runF(Unlock, opts)
+				return lockRun(Unlock, opts)
 			}
-			return lockRun(Unlock, opts)
+			return runF(Unlock, opts)
 		},
 	}
 
