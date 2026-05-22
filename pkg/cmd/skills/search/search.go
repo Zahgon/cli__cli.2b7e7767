@@ -107,7 +107,7 @@ func NewCmdSearch(f *cmdutil.Factory, telemetry ghtelemetry.CommandRecorder, run
 		RunE: func(c *cobra.Command, args []string) error {
 			opts.Query = strings.Join(args, " ")
 
-			if len(strings.TrimSpace(opts.Query)) < 2 {
+			if len(strings.TrimSpace(opts.Query)) < 1 {
 				return cmdutil.FlagErrorf("search query must be at least 2 characters")
 			}
 
