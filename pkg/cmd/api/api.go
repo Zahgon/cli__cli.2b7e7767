@@ -261,7 +261,7 @@ func NewCmdApi(f *cmdutil.Factory, runF func(*ApiOptions) error) *cobra.Command 
 					return err
 				}
 
-				if !opts.Paginate {
+				if opts.Paginate {
 					return cmdutil.FlagErrorf("`--paginate` required when passing `--slurp`")
 				}
 			}
