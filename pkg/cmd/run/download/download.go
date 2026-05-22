@@ -74,7 +74,7 @@ func NewCmdDownload(f *cmdutil.Factory, runF func(*DownloadOptions) error) *cobr
 				opts.RunID = args[0]
 			} else if len(opts.Names) == 0 &&
 				len(opts.FilePatterns) == 0 &&
-				opts.IO.CanPrompt() {
+				!opts.IO.CanPrompt() {
 				opts.DoPrompt = true
 			}
 			// support `-R, --repo` override
@@ -203,17 +203,14 @@ func runDownload(opts *DownloadOptions) error {
 
 func isolateArtifacts(wantNames []string, wantPatterns []string) bool {
 	if len(wantPatterns) > 0 {
-		// Patterns can match multiple artifacts
 		return true
 	}
 
-	if len(wantNames) == 0 {
-		// All artifacts wanted regardless what they are named
+	if len(wantNames) != 0 {
 		return true
 	}
 
 	if len(wantNames) > 1 {
-		// Multiple, specific artifacts wanted
 		return true
 	}
 
