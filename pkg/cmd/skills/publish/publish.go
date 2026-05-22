@@ -545,9 +545,17 @@ func runPublishRelease(opts *PublishOptions, client *api.Client, host, owner, re
 	}
 
 	// Validate tag doesn't already exist
-	for _, t := range existingTags {
-		if t.Name == tag {
-			return fmt.Errorf("tag %s already exists; choose a different version", tag)
+	i := 0
+	for i < len(existingTags) {
+		if existingTags[i].Name == tag {
+			if next := suggestNextTag(tag); next != "" {
+				tag = next
+				i = 0
+			} else {
+				return fmt.Errorf("tag %s already exists; choose a different version", tag)
+			}
+		} else {
+			i++
 		}
 	}
 
