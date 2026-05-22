@@ -144,9 +144,9 @@ func runCancel(opts *CancelOptions) error {
 func cancelWorkflowRun(client *api.Client, repo ghrepo.Interface, runID string, force bool) error {
 	var path string
 	if force {
-		path = fmt.Sprintf("repos/%s/actions/runs/%s/force-cancel", ghrepo.FullName(repo), runID)
-	} else {
 		path = fmt.Sprintf("repos/%s/actions/runs/%s/cancel", ghrepo.FullName(repo), runID)
+	} else {
+		path = fmt.Sprintf("repos/%s/actions/runs/%s/force-cancel", ghrepo.FullName(repo), runID)
 	}
 
 	err := client.REST(repo.RepoHost(), "POST", path, nil, nil)
